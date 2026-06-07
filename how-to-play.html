@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How To Play - Map Awareness Trainer</title>
+<style>
+:root{
+  --bg:#05030a;
+  --panel:#0d0617cc;
+  --purple:#b400ff;
+  --purple2:#6b00ff;
+  --yellow:#ffd400;
+  --text:#f5f0ff;
+  --muted:#cfc6e6;
+  --blue:#9ff3ff;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{
+  background:
+    radial-gradient(circle at top left, rgba(180,0,255,.16), transparent 35%),
+    radial-gradient(circle at top right, rgba(255,212,0,.09), transparent 25%),
+    radial-gradient(circle at bottom, rgba(107,0,255,.12), transparent 35%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+  border-bottom:1px solid rgba(180,0,255,.3);
+  background:rgba(5,3,10,.72);
+}
+.logo{
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+.logo span{color:var(--yellow)}
+nav{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+nav a{
+  color:var(--text);
+  text-decoration:none;
+  font-weight:800;
+  opacity:.85;
+}
+nav a:hover{color:var(--yellow)}
+.lang button{
+  padding:8px 14px;
+  margin-left:6px;
+  cursor:pointer;
+  border:1px solid rgba(180,0,255,.55);
+  background:#09020f;
+  color:var(--text);
+  border-radius:999px;
+  font-weight:900;
+}
+.lang button.active{
+  color:var(--yellow);
+  border-color:var(--yellow);
+  box-shadow:0 0 14px rgba(255,212,0,.22);
+}
+.hero{
+  text-align:center;
+  padding:80px 20px 45px;
+}
+.hero h1{
+  font-size:58px;
+  margin-bottom:18px;
+}
+.hero p{
+  max-width:850px;
+  margin:auto;
+  font-size:21px;
+  color:var(--muted);
+  line-height:1.55;
+}
+.container{
+  max-width:1120px;
+  margin:0 auto;
+  padding:35px 20px 90px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+  margin-bottom:28px;
+}
+.card{
+  background:linear-gradient(180deg,rgba(18,8,30,.88),rgba(5,3,10,.88));
+  border:1px solid rgba(180,0,255,.35);
+  border-radius:16px;
+  padding:26px;
+  box-shadow:0 0 28px rgba(180,0,255,.10);
+}
+.card h2,.card h3{
+  color:var(--yellow);
+  margin-bottom:12px;
+}
+.card p,.card li{
+  color:var(--muted);
+  line-height:1.6;
+  font-size:16px;
+}
+ul{padding-left:20px}
+.highlight{
+  color:var(--blue);
+  font-weight:900;
+}
+.rules{
+  display:grid;
+  gap:14px;
+}
+.rule{
+  border-left:4px solid var(--purple);
+  padding:14px 18px;
+  background:rgba(255,255,255,.035);
+  border-radius:10px;
+  color:var(--muted);
+}
+.difficulty table{
+  width:100%;
+  border-collapse:collapse;
+  overflow:hidden;
+  border-radius:12px;
+}
+th,td{
+  padding:14px;
+  border-bottom:1px solid rgba(180,0,255,.22);
+  text-align:left;
+  color:var(--muted);
+}
+th{
+  color:var(--yellow);
+  background:rgba(180,0,255,.10);
+}
+.cta{
+  text-align:center;
+  margin-top:40px;
+}
+.cta a{
+  display:inline-block;
+  background:var(--purple);
+  color:white;
+  text-decoration:none;
+  font-weight:900;
+  padding:18px 42px;
+  border-radius:12px;
+  font-size:20px;
+  box-shadow:0 0 22px rgba(180,0,255,.24);
+}
+.cta a:hover{transform:translateY(-2px)}
+footer{
+  text-align:center;
+  padding:38px;
+  color:#8f82b0;
+  border-top:1px solid rgba(180,0,255,.22);
+}
+@media(max-width:780px){
+  header{padding:18px;align-items:flex-start;gap:15px;flex-direction:column}
+  .hero h1{font-size:40px}
+  .hero p{font-size:18px}
+  th,td{font-size:14px;padding:10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MAP <span>AWARENESS</span> TRAINER</div>
+  <nav>
+    <a href="index.html" data-i18n="navHome">Home</a>
+    <a href="play.html" data-i18n="navPlay">Play</a>
+    <a href="how-to-play.html" data-i18n="navHow">How To Play</a>
+    <a href="about.html" data-i18n="navAbout">About</a>
+    <a href="privacy-policy.html" data-i18n="navPrivacy">Privacy</a>
+    <div class="lang">
+      <button id="btnEn" class="active" onclick="setLang('en')">EN</button>
+      <button id="btnPt" onclick="setLang('pt')">PT-BR</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1 data-i18n="title">How To Play</h1>
+  <p data-i18n="subtitle">Learn the rules, controls, difficulty levels, and how this trainer helps improve your MOBA minimap awareness.</p>
+</section>
+
+<main class="container">
+  <section class="grid">
+    <div class="card">
+      <h2 data-i18n="goalTitle">Goal</h2>
+      <p data-i18n="goalText">Survive as long as possible while dodging projectiles and reacting to red minimap alerts. The game trains you to keep playing while constantly checking the map.</p>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="controlsTitle">Controls</h2>
+      <ul>
+        <li data-i18n="control1">Move your mouse to control your character.</li>
+        <li data-i18n="control2">Press <b>SPACE</b> when a red alert appears on the minimap.</li>
+        <li data-i18n="control3">Do not press SPACE if there is no red alert.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="blueTitle">Blue Orbs</h2>
+      <p data-i18n="blueText">Light blue glowing orbs give bonus score. Only one blue orb appears at a time, and it stays on the map until you collect it.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="rulesTitle">Main Rules</h2>
+    <div class="rules">
+      <div class="rule" data-i18n="rule1">Dodge the yellow and purple projectiles. Getting hit ends the game.</div>
+      <div class="rule" data-i18n="rule2">When a red dot appears on the minimap, press SPACE before it disappears.</div>
+      <div class="rule" data-i18n="rule3">Missing a minimap alert ends the game.</div>
+      <div class="rule" data-i18n="rule4">Pressing SPACE when there is no minimap alert also ends the game.</div>
+      <div class="rule" data-i18n="rule5">Changing difficulty restarts the match.</div>
+    </div>
+  </section>
+
+  <section class="card difficulty" style="margin-top:28px">
+    <h2 data-i18n="difficultyTitle">Difficulty Levels</h2>
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="thLevel">Level</th>
+          <th data-i18n="thProjectiles">Projectile Amount</th>
+          <th data-i18n="thSpeed">Speed Scaling</th>
+          <th data-i18n="thExtra">Extra Pressure</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-i18n="easy">Easy</td>
+          <td data-i18n="easyP">Base amount</td>
+          <td data-i18n="normalSpeed">+0.1x every 3 seconds</td>
+          <td data-i18n="extra30">+1 projectile pressure every 30 seconds</td>
+        </tr>
+        <tr>
+          <td data-i18n="medium">Medium</td>
+          <td data-i18n="mediumP">More than Easy</td>
+          <td data-i18n="normalSpeed2">+0.1x every 3 seconds</td>
+          <td data-i18n="extra302">+1 projectile pressure every 30 seconds</td>
+        </tr>
+        <tr>
+          <td data-i18n="hard">Hard</td>
+          <td data-i18n="hardP">High projectile pressure</td>
+          <td data-i18n="normalSpeed3">+0.1x every 3 seconds</td>
+          <td data-i18n="extra303">+1 projectile pressure every 30 seconds</td>
+        </tr>
+        <tr>
+          <td data-i18n="insane">Insane</td>
+          <td data-i18n="insaneP">Very high projectile pressure</td>
+          <td data-i18n="normalSpeed4">+0.1x every 3 seconds</td>
+          <td data-i18n="extra304">+1 projectile pressure every 30 seconds</td>
+        </tr>
+        <tr>
+          <td data-i18n="berserker">Berserker</td>
+          <td data-i18n="berserkerP">Double the Insane projectile amount</td>
+          <td data-i18n="berserkerSpeed">+0.5x every 3 seconds</td>
+          <td data-i18n="extra305">+1 projectile pressure every 30 seconds</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="grid" style="margin-top:28px">
+    <div class="card">
+      <h2 data-i18n="trainTitle">What It Trains</h2>
+      <ul>
+        <li data-i18n="train1">Minimap awareness</li>
+        <li data-i18n="train2">Divided attention</li>
+        <li data-i18n="train3">Reaction to ganks and rotations</li>
+        <li data-i18n="train4">Dodging while checking information away from the center of the screen</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="tipTitle">Training Tip</h2>
+      <p data-i18n="tipText">Do not stare at the minimap. Instead, build the habit of quickly glancing at it every few seconds while still controlling your character.</p>
+    </div>
+  </section>
+
+  <div class="cta">
+    <a href="play.html" data-i18n="playNow">PLAY NOW</a>
+  </div>
+</main>
+
+<footer>Map Awareness Trainer © 2026</footer>
+
+<script>
+const translations={
+en:{
+navHome:"Home",navPlay:"Play",navHow:"How To Play",navAbout:"About",navPrivacy:"Privacy",
+title:"How To Play",
+subtitle:"Learn the rules, controls, difficulty levels, and how this trainer helps improve your MOBA minimap awareness.",
+goalTitle:"Goal",
+goalText:"Survive as long as possible while dodging projectiles and reacting to red minimap alerts. The game trains you to keep playing while constantly checking the map.",
+controlsTitle:"Controls",
+control1:"Move your mouse to control your character.",
+control2:"Press SPACE when a red alert appears on the minimap.",
+control3:"Do not press SPACE if there is no red alert.",
+blueTitle:"Blue Orbs",
+blueText:"Light blue glowing orbs give bonus score. Only one blue orb appears at a time, and it stays on the map until you collect it.",
+rulesTitle:"Main Rules",
+rule1:"Dodge the yellow and purple projectiles. Getting hit ends the game.",
+rule2:"When a red dot appears on the minimap, press SPACE before it disappears.",
+rule3:"Missing a minimap alert ends the game.",
+rule4:"Pressing SPACE when there is no minimap alert also ends the game.",
+rule5:"Changing difficulty restarts the match.",
+difficultyTitle:"Difficulty Levels",
+thLevel:"Level",thProjectiles:"Projectile Amount",thSpeed:"Speed Scaling",thExtra:"Extra Pressure",
+easy:"Easy",medium:"Medium",hard:"Hard",insane:"Insane",berserker:"Berserker",
+easyP:"Base amount",mediumP:"More than Easy",hardP:"High projectile pressure",insaneP:"Very high projectile pressure",berserkerP:"Double the Insane projectile amount",
+normalSpeed:"+0.1x every 3 seconds",normalSpeed2:"+0.1x every 3 seconds",normalSpeed3:"+0.1x every 3 seconds",normalSpeed4:"+0.1x every 3 seconds",
+berserkerSpeed:"+0.5x every 3 seconds",
+extra30:"+1 projectile pressure every 30 seconds",extra302:"+1 projectile pressure every 30 seconds",extra303:"+1 projectile pressure every 30 seconds",extra304:"+1 projectile pressure every 30 seconds",extra305:"+1 projectile pressure every 30 seconds",
+trainTitle:"What It Trains",
+train1:"Minimap awareness",train2:"Divided attention",train3:"Reaction to ganks and rotations",train4:"Dodging while checking information away from the center of the screen",
+tipTitle:"Training Tip",
+tipText:"Do not stare at the minimap. Instead, build the habit of quickly glancing at it every few seconds while still controlling your character.",
+playNow:"PLAY NOW"
+},
+pt:{
+navHome:"Início",navPlay:"Jogar",navHow:"Como Jogar",navAbout:"Sobre",navPrivacy:"Privacidade",
+title:"Como Jogar",
+subtitle:"Aprenda as regras, controles, dificuldades e como este treino ajuda a melhorar sua visão de minimapa em MOBAs.",
+goalTitle:"Objetivo",
+goalText:"Sobreviva o máximo possível desviando dos projéteis e reagindo aos alertas vermelhos no minimapa. O jogo treina você a continuar jogando enquanto checa o mapa.",
+controlsTitle:"Controles",
+control1:"Mova o mouse para controlar seu personagem.",
+control2:"Aperte ESPAÇO quando um alerta vermelho aparecer no minimapa.",
+control3:"Não aperte ESPAÇO se não houver alerta vermelho.",
+blueTitle:"Bolinhas Azuis",
+blueText:"As bolinhas azuis claras com brilho dão pontos extras. Só aparece uma bolinha azul por vez, e ela fica no mapa até você pegar.",
+rulesTitle:"Regras Principais",
+rule1:"Desvie dos projéteis amarelos e roxos. Ser atingido termina o jogo.",
+rule2:"Quando um ponto vermelho aparecer no minimapa, aperte ESPAÇO antes dele sumir.",
+rule3:"Não reagir a um alerta do minimapa termina o jogo.",
+rule4:"Apertar ESPAÇO sem existir alerta no minimapa também termina o jogo.",
+rule5:"Trocar a dificuldade reinicia a partida.",
+difficultyTitle:"Níveis de Dificuldade",
+thLevel:"Nível",thProjectiles:"Quantidade de Projéteis",thSpeed:"Aumento de Velocidade",thExtra:"Pressão Extra",
+easy:"Fácil",medium:"Médio",hard:"Difícil",insane:"Insano",berserker:"Berserker",
+easyP:"Quantidade base",mediumP:"Mais que o Fácil",hardP:"Alta pressão de projéteis",insaneP:"Pressão muito alta de projéteis",berserkerP:"Dobro da quantidade do Insano",
+normalSpeed:"+0,1x a cada 3 segundos",normalSpeed2:"+0,1x a cada 3 segundos",normalSpeed3:"+0,1x a cada 3 segundos",normalSpeed4:"+0,1x a cada 3 segundos",
+berserkerSpeed:"+0,5x a cada 3 segundos",
+extra30:"+1 pressão de projétil a cada 30 segundos",extra302:"+1 pressão de projétil a cada 30 segundos",extra303:"+1 pressão de projétil a cada 30 segundos",extra304:"+1 pressão de projétil a cada 30 segundos",extra305:"+1 pressão de projétil a cada 30 segundos",
+trainTitle:"O Que Treina",
+train1:"Visão de minimapa",train2:"Atenção dividida",train3:"Reação a ganks e rotações",train4:"Desviar enquanto checa informações fora do centro da tela",
+tipTitle:"Dica de Treino",
+tipText:"Não fique encarando o minimapa. Crie o hábito de dar olhadas rápidas nele a cada poucos segundos enquanto ainda controla seu personagem.",
+playNow:"JOGAR AGORA"
+}
+};
+function setLang(lang){
+  document.documentElement.lang=lang==="pt"?"pt-BR":"en";
+  document.getElementById("btnEn").classList.toggle("active",lang==="en");
+  document.getElementById("btnPt").classList.toggle("active",lang==="pt");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key=el.getAttribute("data-i18n");
+    if(translations[lang][key]) el.innerText=translations[lang][key];
+  });
+}
+</script>
+</body>
+</html>

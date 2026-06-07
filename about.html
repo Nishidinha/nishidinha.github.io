@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - Map Awareness Trainer</title>
+<style>
+:root{--bg:#05030a;--purple:#b400ff;--yellow:#ffd400;--text:#f5f0ff;--muted:#cfc6e6;--blue:#9ff3ff}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:radial-gradient(circle at top left,rgba(180,0,255,.16),transparent 35%),radial-gradient(circle at top right,rgba(255,212,0,.09),transparent 25%),radial-gradient(circle at bottom,rgba(107,0,255,.12),transparent 35%),var(--bg);color:var(--text);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;border-bottom:1px solid rgba(180,0,255,.3);background:rgba(5,3,10,.72)}
+.logo{font-size:26px;font-weight:900;letter-spacing:.5px}.logo span{color:var(--yellow)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none;font-weight:800;opacity:.85}
+nav a:hover{color:var(--yellow)}
+.lang button{padding:8px 14px;margin-left:6px;cursor:pointer;border:1px solid rgba(180,0,255,.55);background:#09020f;color:var(--text);border-radius:999px;font-weight:900}
+.lang button.active{color:var(--yellow);border-color:var(--yellow);box-shadow:0 0 14px rgba(255,212,0,.22)}
+.hero{text-align:center;padding:80px 20px 45px}.hero h1{font-size:58px;margin-bottom:18px}.hero p{max-width:850px;margin:auto;font-size:21px;color:var(--muted);line-height:1.55}
+.container{max-width:1050px;margin:0 auto;padding:35px 20px 90px}
+.card{background:linear-gradient(180deg,rgba(18,8,30,.88),rgba(5,3,10,.88));border:1px solid rgba(180,0,255,.35);border-radius:16px;padding:30px;box-shadow:0 0 28px rgba(180,0,255,.10);margin-bottom:24px}
+.card h2{color:var(--yellow);margin-bottom:14px}.card p,.card li{color:var(--muted);line-height:1.7;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+ul{padding-left:22px}
+.cta{text-align:center;margin-top:36px}.cta a{display:inline-block;background:var(--purple);color:white;text-decoration:none;font-weight:900;padding:18px 42px;border-radius:12px;font-size:20px;box-shadow:0 0 22px rgba(180,0,255,.24)}
+footer{text-align:center;padding:38px;color:#8f82b0;border-top:1px solid rgba(180,0,255,.22)}
+@media(max-width:780px){header{padding:18px;align-items:flex-start;gap:15px;flex-direction:column}.hero h1{font-size:40px}.hero p{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MAP <span>AWARENESS</span> TRAINER</div>
+  <nav>
+    <a href="index.html" data-i18n="navHome">Home</a>
+    <a href="play.html" data-i18n="navPlay">Play</a>
+    <a href="how-to-play.html" data-i18n="navHow">How To Play</a>
+    <a href="about.html" data-i18n="navAbout">About</a>
+    <a href="privacy-policy.html" data-i18n="navPrivacy">Privacy</a>
+    <div class="lang"><button id="btnEn" class="active" onclick="setLang('en')">EN</button><button id="btnPt" onclick="setLang('pt')">PT-BR</button></div>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1 data-i18n="title">About This Project</h1>
+  <p data-i18n="subtitle">Map Awareness Trainer is a browser game built to help MOBA players improve minimap awareness, reaction speed, and multitasking.</p>
+</section>
+
+<main class="container">
+  <section class="card">
+    <h2 data-i18n="projectTitle">What is Map Awareness Trainer?</h2>
+    <p data-i18n="projectText">Map Awareness Trainer is a simple training game inspired by the skills used in MOBA games. The main goal is to practice checking the minimap while still dodging threats and controlling your movement.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2 data-i18n="missionTitle">The Goal</h2>
+      <p data-i18n="missionText">The project was created to make map awareness training more direct, fast, and fun. Instead of only telling players to look at the map more, the game turns that habit into a challenge.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="playersTitle">Who is it for?</h2>
+      <p data-i18n="playersText">This game is for League of Legends players, MOBA players, and anyone who wants to practice attention, reaction speed, and multitasking under pressure.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="featuresTitle">Main Features</h2>
+    <ul>
+      <li data-i18n="feature1">Mouse-based dodging gameplay.</li>
+      <li data-i18n="feature2">Random minimap alerts that require quick reactions.</li>
+      <li data-i18n="feature3">Multiple difficulty levels, including Berserker mode.</li>
+      <li data-i18n="feature4">Blue bonus orbs for extra score.</li>
+      <li data-i18n="feature5">English and Portuguese Brazil language support.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="creatorTitle">Creator</h2>
+    <p data-i18n="creatorText">This project was created as an independent browser game experiment. It is not affiliated with Riot Games, League of Legends, or any official MOBA publisher.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="disclaimerTitle">Disclaimer</h2>
+    <p data-i18n="disclaimerText">Map Awareness Trainer is a fan-made training tool. All trademarks and game names mentioned belong to their respective owners. The game is intended for practice, entertainment, and skill development.</p>
+  </section>
+
+  <div class="cta"><a href="play.html" data-i18n="playNow">PLAY NOW</a></div>
+</main>
+
+<footer>Map Awareness Trainer © 2026</footer>
+
+<script>
+const translations={
+en:{
+navHome:"Home",navPlay:"Play",navHow:"How To Play",navAbout:"About",navPrivacy:"Privacy",
+title:"About This Project",
+subtitle:"Map Awareness Trainer is a browser game built to help MOBA players improve minimap awareness, reaction speed, and multitasking.",
+projectTitle:"What is Map Awareness Trainer?",
+projectText:"Map Awareness Trainer is a simple training game inspired by the skills used in MOBA games. The main goal is to practice checking the minimap while still dodging threats and controlling your movement.",
+missionTitle:"The Goal",
+missionText:"The project was created to make map awareness training more direct, fast, and fun. Instead of only telling players to look at the map more, the game turns that habit into a challenge.",
+playersTitle:"Who is it for?",
+playersText:"This game is for League of Legends players, MOBA players, and anyone who wants to practice attention, reaction speed, and multitasking under pressure.",
+featuresTitle:"Main Features",
+feature1:"Mouse-based dodging gameplay.",
+feature2:"Random minimap alerts that require quick reactions.",
+feature3:"Multiple difficulty levels, including Berserker mode.",
+feature4:"Blue bonus orbs for extra score.",
+feature5:"English and Portuguese Brazil language support.",
+creatorTitle:"Creator",
+creatorText:"This project was created as an independent browser game experiment. It is not affiliated with Riot Games, League of Legends, or any official MOBA publisher.",
+disclaimerTitle:"Disclaimer",
+disclaimerText:"Map Awareness Trainer is a fan-made training tool. All trademarks and game names mentioned belong to their respective owners. The game is intended for practice, entertainment, and skill development.",
+playNow:"PLAY NOW"
+},
+pt:{
+navHome:"Início",navPlay:"Jogar",navHow:"Como Jogar",navAbout:"Sobre",navPrivacy:"Privacidade",
+title:"Sobre Este Projeto",
+subtitle:"Map Awareness Trainer é um jogo de navegador criado para ajudar jogadores de MOBA a melhorarem visão de minimapa, reação e atenção dividida.",
+projectTitle:"O que é Map Awareness Trainer?",
+projectText:"Map Awareness Trainer é um jogo simples de treino inspirado nas habilidades usadas em jogos MOBA. O objetivo principal é praticar olhar o minimapa enquanto ainda desvia de ameaças e controla seu movimento.",
+missionTitle:"O Objetivo",
+missionText:"O projeto foi criado para tornar o treino de visão de mapa mais direto, rápido e divertido. Em vez de apenas dizer para os jogadores olharem mais o mapa, o jogo transforma esse hábito em um desafio.",
+playersTitle:"Para quem é?",
+playersText:"Este jogo é para jogadores de League of Legends, jogadores de MOBA e qualquer pessoa que queira praticar atenção, reação e multitarefa sob pressão.",
+featuresTitle:"Principais Recursos",
+feature1:"Jogabilidade de desvio usando o mouse.",
+feature2:"Alertas aleatórios no minimapa que exigem reação rápida.",
+feature3:"Vários níveis de dificuldade, incluindo o modo Berserker.",
+feature4:"Bolinhas azuis de bônus para ganhar pontos extras.",
+feature5:"Suporte para inglês e português do Brasil.",
+creatorTitle:"Criador",
+creatorText:"Este projeto foi criado como um experimento independente de jogo de navegador. Ele não é afiliado à Riot Games, League of Legends ou qualquer publicadora oficial de MOBA.",
+disclaimerTitle:"Aviso",
+disclaimerText:"Map Awareness Trainer é uma ferramenta de treino feita por fã. Todas as marcas e nomes de jogos mencionados pertencem aos seus respectivos donos. O jogo é voltado para prática, entretenimento e desenvolvimento de habilidade.",
+playNow:"JOGAR AGORA"
+}
+};
+function setLang(lang){
+  document.documentElement.lang=lang==="pt"?"pt-BR":"en";
+  document.getElementById("btnEn").classList.toggle("active",lang==="en");
+  document.getElementById("btnPt").classList.toggle("active",lang==="pt");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key=el.getAttribute("data-i18n");
+    if(translations[lang][key]) el.innerText=translations[lang][key];
+  });
+}
+</script>
+</body>
+</html>
