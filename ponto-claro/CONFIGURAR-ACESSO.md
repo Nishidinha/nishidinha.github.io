@@ -1,21 +1,18 @@
-# Ponto Claro — Dois links simples
+# Ponto Claro — sistema conectado
+O banco está criado no projeto Supabase `lrhfxugaxheypxaoaupz`, região São Paulo, plano Free.
 
-**Para a irmã e o cunhado (sem senha, somente leitura):**
-https://nishidinha.github.io/ponto-claro/
+## Links
+- **Acompanhamento público (irmã e cunhado):** https://nishidinha.github.io/ponto-claro/
+- **Registro privado (funcionário):** https://nishidinha.github.io/ponto-claro/registrar.html
 
-**Para registrar saídas e retornos (funcionário):**
-https://nishidinha.github.io/ponto-claro/registrar.html
+## Como funciona
+O primeiro link não tem login: mostra situação, previsão de retorno e compensação, buscando os registros da tabela `public.pausas` a cada 20 segundos. O segundo link exige a chave privada de registro (NÃO armazenada no GitHub), validada por `verificar_chave`. A chave está armazenada apenas como SHA-256 na tabela interna `private.office_admin_secret`. A chave de API em `config.js` é apenas a publicável do Supabase.
 
-O código da interface e as permissões do banco já estão preparados no GitHub, mas o backend ainda **não foi criado**. Sem banco de dados sincronizado, o endereço público mostra claramente "Aguardando conexão"; o endereço de registro permanece em modo demonstração local.
+Os três comandos de registro são as funções `registrar_saida`, `registrar_retorno` e `atualizar_previsao`, que exigem a chave privada. As operações usam horários do servidor. A previsão não muda o cálculo.
 
-## Para ativar a sincronização
+**Privacidade:** as movimentações registradas ficam públicas para consulta pela API e pelo painel. Não use dados pessoais/sensíveis adicionais. Mantenha a chave privada em segredo; se ela for exposta, troque-a no banco e não a inclua em arquivos versionados.
 
-1. Crie um projeto Supabase em sua organização, após conferir os custos do plano.
-2. Em Authentication > Users, crie uma conta **somente para o funcionário**. Nunca publique a senha.
-3. No SQL Editor do projeto execute `supabase.sql`, substituindo o e-mail de exemplo pelo e-mail do funcionário.
-4. Em `config.js` informe a URL do projeto e a chave **publishable** (ou anon legada) obtida no Supabase. Nunca use a service_role ou secret key no navegador.
-5. O público abre o link principal sem conta e vê os registros; somente o funcionário autenticado pode criar/alterar registros em `registrar.html`.
-
-**Privacidade:** esse modo expõe os horários de saída e retorno de todos os dias a qualquer pessoa que consiga consultar a API pública. Se desejar restringir somente a sua irmã e cunhado, use login ou outro método de acesso. O link público pode ser repassado.
-
-**Nota:** previsão de volta é informativa. Apenas horários reais da saída e retorno contam para o cálculo das horas a compensar. Sem conexão do banco os aparelhos não compartilham o estado.
+## Situação
+- Supabase online, tabelas e funções aplicadas.
+- RLS habilitada; `anon` pode consultar, mas não inserir/alterar diretamente.
+- A publicação via GitHub Pages depende de Pages estar habilitado para o branch `main` na raiz `/ (root)` do repositório `nishidinha.github.io`; essa configuração não foi confirmada pela integração.
