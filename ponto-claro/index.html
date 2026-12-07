@@ -1,97 +1,67 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111827">
-<title>Ponto Claro | Presença no Escritório</title>
-<meta name="description" content="Controle simples de saídas e retornos ao escritório com previsão informativa e compensação automática.">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2b"><title>Presença no escritório | Ponto Claro</title>
 <style>
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#172337;background:#f3f6fa;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.55}[hidden]{display:none!important}
-header{background:#111b2b;color:#fff;border-bottom:1px solid #263449}header .bar{max-width:1100px;margin:auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#20d1ae;color:#0c2e33;font-weight:900;font-size:22px}.brand strong{letter-spacing:.09em}.brand small{display:block;color:#9fadc0;font-size:11px;letter-spacing:.09em;margin-top:2px}.headright{display:flex;align-items:center;gap:12px;font-size:13px;color:#b5c3d2}#logout{color:#c5e4f6;border:1px solid #405067;background:transparent;border-radius:8px;padding:8px 12px}
-main{max-width:1100px;padding:42px 24px 85px;margin:auto}.eyebrow{font-size:11px;letter-spacing:.17em;color:#0d9c85;font-weight:800;text-transform:uppercase;margin:0 0 8px}h1{font-size:clamp(27px,4vw,37px);letter-spacing:-.04em;margin:0}h2{font-size:21px;letter-spacing:-.02em;margin:0 0 18px}p{line-height:1.5}.subtitle{color:#748095;margin:9px 0 28px}
-.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(285px,1fr);gap:22px}.stack{display:grid;gap:22px}.card{background:white;border:1px solid #e1e7ef;border-radius:18px;padding:25px;box-shadow:0 6px 24px #162b4410}
-.status{background:linear-gradient(115deg,#153548,#15263b);color:white;position:relative;overflow:hidden;min-height:215px;padding:33px}.status.out{background:linear-gradient(115deg,#563720,#342a26)}.status::after{content:"";position:absolute;width:220px;height:220px;border:40px solid #ffffff0b;border-radius:50%;right:-65px;top:-35px;pointer-events:none}.status .label{font-size:11px;color:#b4e8db;letter-spacing:.16em;font-weight:800}.status h2{font-size:34px;margin:22px 0 6px;letter-spacing:-.04em}.status p{color:#c2d2df;margin:0}.status.out .label{color:#f7c6a3}
-.pill{display:inline-flex;align-items:center;gap:7px;border-radius:100px;background:#ffffff17;padding:9px 13px;margin-top:20px;color:#dceaf1;font-size:13px}.dot{display:inline-block;height:9px;width:9px;background:#26dca9;border-radius:100%;box-shadow:0 0 0 3px #26dca92c}.out .dot{background:#ffaf68;box-shadow:0 0 0 3px #ffaf682b}
-.label2{display:block;font-weight:700;color:#465469;font-size:13px;margin-bottom:8px}.actionline{display:flex;gap:12px}.timebox{min-width:140px;flex:1;padding:12px 14px;border:1px solid #d5dee9;border-radius:11px;background:white;color:#18283b}
-.btn{background:#16a88e;color:white;border:0;border-radius:11px;padding:14px 18px;font-weight:750;transition:filter .15s}.btn:hover{filter:brightness(.94)}.btn-secondary{background:#edf4f7;color:#28526a}.full{width:100%}
-.hint{font-size:12px;color:#79899a;margin:12px 0 0}.muted{color:#8290a2}.minigrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.mini{background:#f4f8fb;border-radius:12px;padding:14px}.mini small{display:block;color:#718399;font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:750}.mini strong{display:block;margin-top:5px;font-size:21px}.forecast{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.forecast input{min-width:125px;flex:1}.forecast button{padding:12px}
-.sched{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #edf1f5;font-size:14px}.sched span{color:#738197}.sched strong{color:#233248}.separator{height:1px;background:#e7edf2;margin:12px 0}.huge{font-size:40px;letter-spacing:-.055em;color:#099a82;font-weight:850;line-height:1.2}.caption{font-size:12px;color:#6e7c90;margin-top:8px}
-.progress{height:9px;background:#e8f0f2;border-radius:20px;overflow:hidden;margin:14px 0}.progress span{display:block;background:#16b79d;width:0;height:100%;border-radius:20px}
-.event{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eff2f5;gap:12px;font-size:14px}.event:last-child{border-bottom:0}.event strong{font-size:14px}.event small{display:block;font-size:12px;color:#8492a4;margin-top:4px}.event time{color:#25374b;font-weight:800}
-.notice{padding:14px 17px;background:#fff8e8;border:1px solid #f0daa4;border-radius:12px;color:#745c22;font-size:13px;margin:0 0 22px}.notice a{color:inherit}.empty{padding:18px 0;color:#92a0ad;font-size:14px}
-#login{max-width:420px;margin:12vh auto;background:white;padding:34px;border-radius:18px;border:1px solid #e0e6eb;box-shadow:0 18px 45px #19384b16}#login label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}#login input{display:block;width:100%;padding:13px;border:1px solid #d7e0e8;border-radius:9px}#login button{margin-top:22px}.error{color:#bd3b34;font-size:13px}.foot{margin-top:22px;text-align:center;color:#a2adba;font-size:12px}
-@media(max-width:760px){header .bar{padding:16px}main{padding:28px 16px 55px}.grid{grid-template-columns:1fr}.card{padding:20px}.status{padding:24px}.status h2{font-size:30px}.actionline{flex-direction:column}.timebox,.actionline .btn{width:100%}.headright .date{display:none}}
-</style>
-<script src="./config.js"></script>
-</head>
-<body>
-<header><div class="bar"><div class="brand"><span class="mark">P.</span><span><strong>PONTO CLARO</strong><small>CONTROLE DE PRESENÇA</small></span></div><div class="headright"><span class="date" id="dateHeader"></span><span id="connection">Neste navegador</span><button id="logout" type="button" hidden>Sair</button></div></div></header>
-<div id="login" hidden><p class="eyebrow">Acesso à equipe</p><h1>Entre no painel.</h1><p class="muted">Use a conta autorizada do escritório.</p><form id="loginForm"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required><p class="error" id="loginError" hidden></p><button class="btn full" type="submit">Entrar</button></form></div>
-<main id="dashboard" hidden>
-<p class="eyebrow">Painel de acompanhamento</p><h1>Presença no escritório.</h1><p class="subtitle" id="subtitle">Registre suas saídas e chegadas sem complicações.</p>
-<div class="notice" id="demoWarning" hidden><strong>Modo demonstração:</strong> os horários ficam salvos somente neste navegador. Para sua irmã e seu cunhado acompanharem em outros aparelhos, é necessário configurar o Supabase.</div>
-<div class="grid">
-<div class="stack">
-<section class="card status" id="statusCard"><div class="label">● STATUS ATUAL</div><h2 id="statusTitle">No escritório</h2><p id="statusNote">Nenhuma saída em andamento.</p><div class="pill"><span class="dot"></span><span id="statusElapsed">Disponível no escritório</span></div></section>
-<section class="card" id="actions">
-<p class="eyebrow">Registrar movimentação</p><h2 id="actionTitle">Vai sair do escritório?</h2>
-<div id="departure"><label class="label2" for="prediction">Que horas você acha que volta?</label><div class="actionline"><input class="timebox" id="prediction" type="time" required><button class="btn" id="leave" type="button">Registrar minha saída</button></div><p class="hint">A previsão é só informativa e nunca altera o cálculo da saída.</p></div>
-<div id="returnPanel" hidden><div class="minigrid"><div class="mini"><small>Saiu às</small><strong id="leftAt">--:--</strong></div><div class="mini"><small>Previsão de volta</small><strong id="predictedAt">--:--</strong></div></div><button class="btn full" style="margin-top:16px" id="return" type="button">Voltei ao escritório</button><div class="forecast"><input class="timebox" type="time" id="newPrediction" aria-label="Atualizar previsão"><button class="btn btn-secondary" id="savePrediction">Atualizar previsão</button></div><p class="hint">Somente o botão de retorno registra a hora real da chegada.</p></div>
-<div id="viewerText" hidden><p class="muted">Você tem acesso de visualização. Somente o funcionário registra saídas e retornos.</p></div>
-<p id="actionError" class="error" hidden></p>
-</section>
-<section class="card"><p class="eyebrow">Movimentações de hoje</p><h2>Histórico do dia</h2><div id="events" class="empty">Nenhum registro hoje.</div></section>
-</div>
-<div class="stack">
-<section class="card"><p class="eyebrow">Seu expediente</p><h2>Resumo de hoje</h2><div class="sched"><span>Entrada padrão</span><strong>08:00</strong></div><div class="sched"><span>Intervalo permitido</span><strong>1h00</strong></div><div class="sched"><span>Saída padrão</span><strong>17:00</strong></div><div class="separator"></div><div class="caption">HORÁRIO CALCULADO DE SAÍDA</div><div class="huge" id="endTime">17:00</div><div class="caption" id="endCaption">Sem compensação adicional.</div><div class="separator"></div><div class="sched"><span>Tempo fora hoje</span><strong id="timeAway">0h00</strong></div><div class="progress"><span id="progressBar"></span></div><div class="sched"><span>Tempo a compensar</span><strong id="compensation">0h00</strong></div><p class="hint">O excedente de 1 hora de intervalo é somado às 17h. Não antecipa a saída se o intervalo for menor.</p></section>
-<section class="card"><p class="eyebrow">Anotações</p><h2>Como funciona</h2><p class="muted">Se sair às 11h30 e voltar às 13h, ficou fora 1h30: compensará 30 minutos e sairá às <strong>17h30</strong>.</p><p class="muted">Se a previsão fosse 12h, isso não mudaria nada. O que vale é a hora em que você apertar <strong>Voltei ao escritório</strong>.</p></section>
-</div></div><p class="foot">Ponto Claro · Controle informal de presença · Horário de Brasília</p></main>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#1d2c3d;background:#f4f7fa}*{box-sizing:border-box}
+body{margin:0}header{background:#121e30;color:#fff}header>div{max-width:950px;margin:auto;padding:21px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:850;letter-spacing:.08em}.logo{background:#25c6a9;color:#11302e;padding:11px;border-radius:12px;font-size:19px}
+.small{font-size:12px;color:#8293a5}.brand small{display:block;color:#a8b6c5;letter-spacing:.06em;margin-top:3px}.header-label{color:#b9c8d8;font-size:12px;text-align:right}
+main{max-width:950px;margin:0 auto;padding:38px 22px 70px}.eyebrow{font-size:11px;letter-spacing:.14em;color:#159a82;font-weight:800;margin:0 0 9px}h1{font-size:clamp(27px,4vw,37px);letter-spacing:-.04em;margin:0 0 9px}h2{margin:0 0 18px;font-size:20px}.subtitle{color:#74859a;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}.column{display:grid;gap:20px;align-content:start}.card{border-radius:18px;background:#fff;border:1px solid #dfe8ee;padding:25px;box-shadow:0 5px 25px #1c2e4209}
+.status{background:linear-gradient(115deg,#173c45,#157963);color:#fff;min-height:215px;display:flex;flex-direction:column;justify-content:center}.status.away{background:linear-gradient(115deg,#644632,#a36640)}.status.unavailable{background:linear-gradient(115deg,#26394c,#435b6c)}
+.status-label{font-size:11px;font-weight:800;letter-spacing:.16em;color:#b7eee2}.status h2{font-size:clamp(28px,4vw,37px);margin:18px 0 6px}.status p{color:#e4edf2;margin:0}.status .pill{align-self:flex-start;margin-top:20px;background:#ffffff20;padding:9px 13px;border-radius:22px;font-size:13px}
+.detail{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #ecf0f4;padding:13px 0;font-size:14px}.detail:last-child{border-bottom:0}.detail span{color:#728497}.detail strong{text-align:right}
+.time{font-size:38px;letter-spacing:-.05em;font-weight:850;color:#149985;margin:9px 0 2px}.muted{color:#7d8da1;font-size:13px;line-height:1.6}.note{background:#eef7f4;padding:16px;border-radius:12px;color:#346b61;font-size:13px;line-height:1.55}
+.tag{display:inline-block;font-size:11px;font-weight:800;color:#138d79;background:#e6f6f1;border-radius:20px;padding:7px 11px}.error{color:#a75343}a{color:#118f79}
+footer{margin-top:30px;text-align:center;color:#99a7b6;font-size:12px}@media(max-width:700px){main{padding:26px 15px}.grid{grid-template-columns:1fr}.card{padding:22px}.header-label{font-size:10px}}
+</style><script src="./config.js"></script></head><body>
+<header><div><div class="brand"><span class="logo">P.</span><div>PONTO CLARO<small>CONTROLE DE PRESENÇA</small></div></div><span class="header-label">PAINEL DE ACOMPANHAMENTO</span></div></header>
+<main><p class="eyebrow">ACOMPANHAMENTO PÚBLICO</p><h1>Presença no escritório.</h1><p class="subtitle">Consulte a situação atual e a previsão de retorno, sem precisar entrar em uma conta.</p>
+<div class="grid"><div class="column">
+<section id="statusCard" class="card status unavailable"><div class="status-label">● STATUS ATUAL</div><h2 id="status">Aguardando conexão</h2><p id="statusText">A sincronização do escritório ainda não está configurada.</p><span class="pill" id="elapsed">Ainda sem dados compartilhados</span></section>
+<section class="card"><p class="eyebrow">INFORMAÇÕES</p><h2>Saída e retorno</h2><div class="detail"><span>Última saída</span><strong id="left">—</strong></div><div class="detail"><span>Previsão de volta</span><strong id="estimate">—</strong></div><div class="detail"><span>Último retorno</span><strong id="returned">—</strong></div><p class="muted">A previsão é apenas informativa. O retorno real é registrado pelo funcionário ao chegar.</p></section>
+</div><div class="column">
+<section class="card"><p class="eyebrow">EXPEDIENTE</p><h2>Horário calculado</h2><div class="detail"><span>Entrada padrão</span><strong>08:00</strong></div><div class="detail"><span>Intervalo permitido</span><strong>1h00</strong></div><div class="detail"><span>Saída padrão</span><strong>17:00</strong></div><div style="border-top:1px solid #edf0f4;margin:15px 0"></div><p class="small">SAÍDA ESTIMADA HOJE</p><div class="time" id="finish">—</div><p class="muted" id="finishInfo">Disponível após a conexão dos registros.</p><div class="detail"><span>Tempo fora hoje</span><strong id="away">—</strong></div><div class="detail"><span>Tempo a compensar</span><strong id="extra">—</strong></div></section>
+<section class="card"><p class="eyebrow">ATUALIZAÇÃO</p><h2>Situação compartilhada</h2><p class="note" id="info">Este painel já está disponível para consulta. Para mostrar os horários reais em todos os aparelhos, falta conectar o banco de dados.</p><p class="muted" id="updated">Nenhuma sincronização realizada.</p></section>
+</div></div><footer>Ponto Claro · Acompanhamento de presença · Horário de Brasília</footer></main>
 <script>
 (function(){
 "use strict";
-var CFG=window.PONTO_CLARO_CONFIG||{}, live=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
-var $=function(id){return document.getElementById(id)}, DB_KEY="ponto-claro-pausas-v1";
-var client=null, role="funcionario", records=[], currentUser=null, busy=false, polling=null, sub=null;
-var tz="America/Sao_Paulo";
-function parts(d){var p=new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d||new Date());var x={};p.forEach(function(z){x[z.type]=z.value});return x}
-function day(d){var p=parts(d);return p.year+"-"+p.month+"-"+p.day}
-function clock(d){var p=parts(d);return p.hour+":"+p.minute}
-function fmt(ms){var n=Math.max(0,Math.floor(ms/60000));return Math.floor(n/60)+"h"+String(n%60).padStart(2,"0")}
-function endFmt(m){var n=1020+m;return String(Math.floor(n/60)%24).padStart(2,"0")+":"+String(n%60).padStart(2,"0")+(n>=1440?" (+1 dia)":"")}
-function el(s,t){var d=document.createElement(s);d.textContent=t;return d}
-function getOpen(){return records.find(function(r){return !r.retorno_em})}
-function today(){return records.filter(function(r){return r.dia===day()})}
-function stats(){var now=Date.now(), sum=0;today().forEach(function(r){var a=Date.parse(r.saida_em),b=r.retorno_em?Date.parse(r.retorno_em):now;if(Number.isFinite(a)&&Number.isFinite(b))sum+=Math.max(0,b-a)});var excess=Math.max(0,sum-3600000);return {away:sum,extra:excess,extraMin:Math.ceil(excess/60000)}}
-function safeRecords(){try{var arr=JSON.parse(localStorage.getItem(DB_KEY)||"[]");return Array.isArray(arr)?arr:[]}catch(e){return []}}
-function save(){localStorage.setItem(DB_KEY,JSON.stringify(records))}
-function message(t){$("actionError").textContent=t;$("actionError").hidden=!t}
-function showDashboard(){$("login").hidden=true;$("dashboard").hidden=false;$("logout").hidden=!live;$("demoWarning").hidden=live;$("subtitle").textContent=role==="visualizador"?"Acompanhamento em tempo real — somente leitura.":"Registre suas saídas e chegadas sem complicações.";render()}
-function render(){if($("dashboard").hidden)return;var op=getOpen(),s=stats(),entries=today().slice().sort(function(a,b){return b.saida_em.localeCompare(a.saida_em)});
-$("dateHeader").textContent=new Intl.DateTimeFormat("pt-BR",{timeZone:tz,weekday:"short",day:"2-digit",month:"short"}).format(new Date());
-$("statusCard").classList.toggle("out",!!op);$("statusTitle").textContent=op?"Fora do escritório":"No escritório";$("statusNote").textContent=op?"Saída registrada. Aguardando retorno.":"Nenhuma saída em andamento.";
-$("statusElapsed").textContent=op?"Fora há "+fmt(Date.now()-Date.parse(op.saida_em)):"Disponível no escritório";
-$("departure").hidden=!!op||role!=="funcionario";$("returnPanel").hidden=!op||role!=="funcionario";$("viewerText").hidden=role==="funcionario";$("actionTitle").textContent=role!=="funcionario"?"Acompanhamento":op?"Já voltou ao escritório?":"Vai sair do escritório?";
-if(op){$("leftAt").textContent=clock(new Date(op.saida_em));$("predictedAt").textContent=String(op.previsao_volta||"--:--").slice(0,5);if(document.activeElement!==$("newPrediction"))$("newPrediction").value=String(op.previsao_volta||"").slice(0,5)}
-$("timeAway").textContent=fmt(s.away);$("compensation").textContent=fmt(s.extra);$("endTime").textContent=endFmt(s.extraMin);$("progressBar").style.width=Math.min(100,100*s.away/3600000)+"%";$("endCaption").textContent=op?"Provisório: se voltasse agora.":s.extraMin?"Calculado pelo retorno registrado.":"Sem compensação adicional.";
-var list=$("events");list.replaceChildren();if(!entries.length){list.textContent="Nenhuma movimentação registrada hoje.";list.className="empty"}else{list.className="";entries.forEach(function(r){if(r.retorno_em)addEvent("Retorno ao escritório","Tempo fora: "+fmt(Date.parse(r.retorno_em)-Date.parse(r.saida_em)),r.retorno_em);addEvent("Saída do escritório","Previsão: "+String(r.previsao_volta).slice(0,5),r.saida_em)})}
-function addEvent(title,detail,at){var div=document.createElement("div");div.className="event";var c=document.createElement("div");c.append(el("strong",title),el("small",detail));div.append(c,el("time",clock(new Date(at))));list.append(div)}
+var $=function(id){return document.getElementById(id)};
+var config=window.PONTO_CLARO_CONFIG||{}, zone="America/Sao_Paulo", items=[], loading=false;
+function dateParts(d){var f=new Intl.DateTimeFormat("en-US",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d);var v={};f.forEach(function(x){v[x.type]=x.value});return v}
+function today(){var p=dateParts(new Date());return p.year+"-"+p.month+"-"+p.day}
+function time(iso){if(!iso)return "—";var p=dateParts(new Date(iso));return p.hour+":"+p.minute}
+function duration(ms){var m=Math.max(0,Math.floor(ms/60000));return Math.floor(m/60)+"h"+String(m%60).padStart(2,"0")}
+function end(min){var n=1020+min;return String(Math.floor(n/60)%24).padStart(2,"0")+":"+String(n%60).padStart(2,"0")+(n>=1440?" (+1 dia)":"")}
+function render(){
+if(!config.supabaseUrl||!config.supabaseAnonKey)return;
+var day=today(), now=Date.now(), todays=items.filter(function(x){return x.dia===day}), open=items.find(function(x){return !x.retorno_em});
+var total=0;todays.forEach(function(x){var a=Date.parse(x.saida_em), b=x.retorno_em?Date.parse(x.retorno_em):now;if(Number.isFinite(a)&&Number.isFinite(b))total+=Math.max(0,b-a)});
+var extra=Math.max(0,total-3600000), recent=todays[0]||null;
+$("statusCard").className="card status"+(open?" away":"");
+$("status").textContent=open?"Fora do escritório":"No escritório";
+$("statusText").textContent=open?"Aguardando o registro de retorno.":"Nenhuma saída em andamento.";
+$("elapsed").textContent=open?"Fora há "+duration(now-Date.parse(open.saida_em)):"Disponível no escritório";
+$("left").textContent=time(recent&&recent.saida_em);
+$("estimate").textContent=open?String(open.previsao_volta||"—").slice(0,5):"—";
+$("returned").textContent=time(recent&&recent.retorno_em);
+$("finish").textContent=end(Math.ceil(extra/60000));
+$("finishInfo").textContent=open?"Provisório: considera retorno neste momento.":"Calculado pelas saídas registradas hoje.";
+$("away").textContent=duration(total);$("extra").textContent=duration(extra);
+$("info").textContent="Os horários exibidos são compartilhados e atualizados automaticamente. Você não precisa fazer login.";
 }
-function resetBusy(v){busy=v;["leave","return","savePrediction"].forEach(function(id){$(id).disabled=v})}
-async function reload(){if(!live)return;var r=await client.from("pausas").select("id,dia,saida_em,previsao_volta,retorno_em").order("saida_em",{ascending:false}).limit(500);if(r.error)throw r.error;records=r.data||[];render()}
-async function action(type,value){if(busy)return;message("");resetBusy(true);try{if(live){var methods={leave:"registrar_saida",return:"registrar_retorno",predict:"atualizar_previsao"};var p=type==="return"?{}:{p_previsao_volta:value};var r=await client.rpc(methods[type],p);if(r.error)throw r.error;await reload()}else{var op=getOpen();if(type==="leave"){if(op)throw Error("Já existe uma saída em andamento.");var now=new Date();records.unshift({id:String(Date.now())+"-"+Math.random(),dia:day(now),saida_em:now.toISOString(),previsao_volta:value,retorno_em:null})}else if(type==="return"){if(!op)throw Error("Não há uma saída em andamento.");op.retorno_em=new Date().toISOString()}else{if(!op)throw Error("Não há uma saída em andamento.");op.previsao_volta=value}save();render()}}catch(e){message(e.message||"Não foi possível registrar.")}finally{resetBusy(false)}}
-$("prediction").value=clock(new Date(Date.now()+3600000));
-$("leave").onclick=function(){var v=$("prediction").value;if(!/^\d{2}:\d{2}$/.test(v)){message("Informe a previsão de retorno.");return}action("leave",v)};
-$("return").onclick=function(){action("return")};
-$("savePrediction").onclick=function(){var v=$("newPrediction").value;if(!/^\d{2}:\d{2}$/.test(v)){message("Informe a nova previsão.");return}action("predict",v)};
-$("logout").onclick=async function(){if(client){await client.auth.signOut();records=[];client.removeAllChannels();if(polling)clearInterval(polling);$("dashboard").hidden=true;$("login").hidden=false;$("password").value=""}};
-$("loginForm").onsubmit=async function(e){e.preventDefault();$("loginError").hidden=true;try{var r=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(r.error)throw r.error;await authorize(r.data.session)}catch(err){$("loginError").textContent=err.message||"Falha no login.";$("loginError").hidden=false}};
-async function authorize(session){var email=(session&&session.user&&session.user.email||"").toLowerCase();var a=await client.from("acessos").select("nome,perfil").eq("email",email).maybeSingle();if(a.error)throw a.error;if(!a.data){await client.auth.signOut();throw Error("Conta sem autorização de acesso.");}currentUser=a.data;role=a.data.perfil;await reload();showDashboard();if(polling)clearInterval(polling);polling=setInterval(function(){reload().catch(function(){})},20000);if(sub)client.removeChannel(sub);sub=client.channel("ponto-claro").on("postgres_changes",{event:"*",schema:"public",table:"pausas"},function(){reload().catch(function(){})}).subscribe()}
-async function startup(){if(!live){records=safeRecords();showDashboard();return}try{var pkg=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");client=pkg.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);var r=await client.auth.getSession();if(r.error)throw r.error;if(r.data.session)await authorize(r.data.session);else $("login").hidden=false;$("connection").textContent="Sincronização Supabase"}catch(err){$("login").hidden=false;$("loginError").textContent="Erro de configuração: "+(err.message||err);$("loginError").hidden=false}}
-setInterval(render,1000);window.addEventListener("focus",function(){if(live&&client&&!$("dashboard").hidden)reload().catch(function(){})});startup();
+async function reload(){
+if(loading||!config.supabaseUrl||!config.supabaseAnonKey)return;
+loading=true;
+try{
+var url=config.supabaseUrl.replace(/\/$/,"")+"/rest/v1/pausas?select=dia,saida_em,previsao_volta,retorno_em&order=saida_em.desc&limit=500";
+var res=await fetch(url,{headers:{"apikey":config.supabaseAnonKey,"Authorization":"Bearer "+config.supabaseAnonKey},cache:"no-store"});
+if(!res.ok)throw Error("Não foi possível carregar os registros ("+res.status+").");
+items=await res.json();render();$("updated").textContent="Atualizado às "+time(new Date().toISOString());$("updated").classList.remove("error");
+}catch(e){$("updated").textContent="Sem sincronização: "+e.message;$("updated").classList.add("error");$("info").textContent="Verifique a conexão do banco de dados."; }
+finally{loading=false}
+}
+if(config.supabaseUrl&&config.supabaseAnonKey){reload();setInterval(reload,20000);setInterval(render,1000);window.addEventListener("focus",reload)}
 })();
-</script>
-</body>
-</html>
+</script></body></html>
