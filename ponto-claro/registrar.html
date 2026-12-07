@@ -28,10 +28,9 @@ main{max-width:1100px;padding:42px 24px 85px;margin:auto}.eyebrow{font-size:11px
 <script src="./config.js"></script>
 </head>
 <body>
-<header><div class="bar"><div class="brand"><span class="mark">P.</span><span><strong>PONTO CLARO</strong><small>CONTROLE DE PRESENÇA</small></span></div><div class="headright"><span class="date" id="dateHeader"></span><span id="connection">Neste navegador</span><button id="logout" type="button" hidden>Sair</button></div></div></header>
-<div id="login" hidden><p class="eyebrow">Acesso privado</p><h1>Registrar minha presença.</h1><p class="muted">Digite sua chave privada uma vez por sessão. Ela nunca fica publicada no GitHub.</p><form id="loginForm"><label for="adminKey">Chave de registro</label><input id="adminKey" type="password" autocomplete="off" required placeholder="Cole aqui sua chave"><p class="error" id="loginError" hidden></p><button class="btn full" type="submit">Acessar meus botões</button></form></div>
+<header><div class="bar"><div class="brand"><span class="mark">P.</span><span><strong>PONTO CLARO</strong><small>CONTROLE DE PRESENÇA</small></span></div><div class="headright"><span class="date" id="dateHeader"></span><span id="connection">Neste navegador</span></div></div></header>
 <main id="dashboard" hidden>
-<p class="eyebrow">Painel privado de registro</p><h1>Presença no escritório.</h1><p class="subtitle" id="subtitle">Seus horários são sincronizados e sua irmã acompanha pelo link público.</p>
+<p class="eyebrow">Registrar saídas e retornos</p><h1>Presença no escritório.</h1><p class="subtitle" id="subtitle">Seus horários são sincronizados e sua irmã acompanha pelo link público.</p>
 <div class="notice" id="demoWarning" hidden><strong>Modo demonstração:</strong> os horários ficam salvos somente neste navegador. Para sua irmã e seu cunhado acompanharem em outros aparelhos, é necessário configurar o Supabase.</div>
 <div class="grid">
 <div class="stack">
@@ -54,7 +53,7 @@ main{max-width:1100px;padding:42px 24px 85px;margin:auto}.eyebrow{font-size:11px
 "use strict";
 var CFG=window.PONTO_CLARO_CONFIG||{}, live=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
 var $=function(id){return document.getElementById(id)}, DB_KEY="ponto-claro-pausas-v1";
-var client=null, role="funcionario", records=[], currentUser=null, busy=false, polling=null, sub=null, secret="";
+var client=null, role="funcionario", records=[], currentUser=null, busy=false, polling=null, sub=null;
 var tz="America/Sao_Paulo";
 function parts(d){var p=new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d||new Date());var x={};p.forEach(function(z){x[z.type]=z.value});return x}
 function day(d){var p=parts(d);return p.year+"-"+p.month+"-"+p.day}
@@ -68,7 +67,7 @@ function stats(){var now=Date.now(), sum=0;today().forEach(function(r){var a=Dat
 function safeRecords(){try{var arr=JSON.parse(localStorage.getItem(DB_KEY)||"[]");return Array.isArray(arr)?arr:[]}catch(e){return []}}
 function save(){localStorage.setItem(DB_KEY,JSON.stringify(records))}
 function message(t){$("actionError").textContent=t;$("actionError").hidden=!t}
-function showDashboard(){$("login").hidden=true;$("dashboard").hidden=false;$("logout").hidden=!live;$("demoWarning").hidden=live;$("subtitle").textContent=role==="visualizador"?"Acompanhamento em tempo real — somente leitura.":"Registre suas saídas e chegadas sem complicações.";render()}
+function showDashboard(){$("dashboard").hidden=false;$("demoWarning").hidden=live;$("subtitle").textContent=role==="visualizador"?"Acompanhamento em tempo real — somente leitura.":"Registre suas saídas e chegadas sem complicações.";render()}
 function render(){if($("dashboard").hidden)return;var op=getOpen(),s=stats(),entries=today().slice().sort(function(a,b){return b.saida_em.localeCompare(a.saida_em)});
 $("dateHeader").textContent=new Intl.DateTimeFormat("pt-BR",{timeZone:tz,weekday:"short",day:"2-digit",month:"short"}).format(new Date());
 $("statusCard").classList.toggle("out",!!op);$("statusTitle").textContent=op?"Fora do escritório":"No escritório";$("statusNote").textContent=op?"Saída registrada. Aguardando retorno.":"Nenhuma saída em andamento.";
@@ -81,50 +80,37 @@ function addEvent(title,detail,at){var div=document.createElement("div");div.cla
 }
 function resetBusy(v){busy=v;["leave","return","savePrediction"].forEach(function(id){$(id).disabled=v})}
 async function reload(){if(!live)return;var r=await client.from("pausas").select("id,dia,saida_em,previsao_volta,retorno_em").order("saida_em",{ascending:false}).limit(500);if(r.error)throw r.error;records=r.data||[];render()}
-async function action(type,value){if(busy)return;message("");resetBusy(true);try{if(live){var methods={leave:"registrar_saida",return:"registrar_retorno",predict:"atualizar_previsao"};var p=type==="return"?{p_chave:secret}:{p_chave:secret,p_previsao_volta:value};var r=await client.rpc(methods[type],p);if(r.error)throw r.error;await reload()}else{var op=getOpen();if(type==="leave"){if(op)throw Error("Já existe uma saída em andamento.");var now=new Date();records.unshift({id:String(Date.now())+"-"+Math.random(),dia:day(now),saida_em:now.toISOString(),previsao_volta:value,retorno_em:null})}else if(type==="return"){if(!op)throw Error("Não há uma saída em andamento.");op.retorno_em=new Date().toISOString()}else{if(!op)throw Error("Não há uma saída em andamento.");op.previsao_volta=value}save();render()}}catch(e){message(e.message||"Não foi possível registrar.")}finally{resetBusy(false)}}
+async function action(type,value){if(busy)return;message("");resetBusy(true);try{if(live){var methods={leave:"registrar_saida",return:"registrar_retorno",predict:"atualizar_previsao"};var p=type==="return"?{}:{p_previsao_volta:value};var r=await client.rpc(methods[type],p);if(r.error)throw r.error;await reload()}else{var op=getOpen();if(type==="leave"){if(op)throw Error("Já existe uma saída em andamento.");var now=new Date();records.unshift({id:String(Date.now())+"-"+Math.random(),dia:day(now),saida_em:now.toISOString(),previsao_volta:value,retorno_em:null})}else if(type==="return"){if(!op)throw Error("Não há uma saída em andamento.");op.retorno_em=new Date().toISOString()}else{if(!op)throw Error("Não há uma saída em andamento.");op.previsao_volta=value}save();render()}}catch(e){message(e.message||"Não foi possível registrar.")}finally{resetBusy(false)}}
 $("prediction").value=clock(new Date(Date.now()+3600000));
 $("leave").onclick=function(){var v=$("prediction").value;if(!/^\d{2}:\d{2}$/.test(v)){message("Informe a previsão de retorno.");return}action("leave",v)};
 $("return").onclick=function(){action("return")};
 $("savePrediction").onclick=function(){var v=$("newPrediction").value;if(!/^\d{2}:\d{2}$/.test(v)){message("Informe a nova previsão.");return}action("predict",v)};
 
-$("logout").onclick=function(){
-  secret=""; sessionStorage.removeItem("ponto-claro-chave");
-  records=[]; if(polling)clearInterval(polling); if(sub)client.removeChannel(sub);
-  $("dashboard").hidden=true;$("login").hidden=false;$("adminKey").value="";
-};
-async function authorizeKey(key){
-  if(!client)throw Error("Conexão ainda não pronta.");
-  var result=await client.rpc("verificar_chave",{p_chave:key});
-  if(result.error)throw result.error;
-  if(result.data!==true)throw Error("Chave de registro inválida.");
-  secret=key;
-  sessionStorage.setItem("ponto-claro-chave",key);
-  await reload();
-  showDashboard();
-  $("connection").textContent="Sincronizado";
-  if(polling)clearInterval(polling);
-  polling=setInterval(function(){reload().catch(function(){})},20000);
-  if(sub)client.removeChannel(sub);
-  sub=client.channel("ponto-claro-registro").on("postgres_changes",{event:"*",schema:"public",table:"pausas"},function(){reload().catch(function(){})}).subscribe();
-}
-$("loginForm").onsubmit=async function(e){
-  e.preventDefault(); $("loginError").hidden=true;
-  var key=$("adminKey").value.trim();
-  try{await authorizeKey(key);$("adminKey").value=""}
-  catch(err){$("loginError").textContent=err.message||"Falha ao verificar chave";$("loginError").hidden=false;}
-};
+
 async function startup(){
-  if(!live){records=safeRecords();showDashboard();return}
+  if(!live){
+    records=safeRecords();
+    showDashboard();
+    return;
+  }
+  $("connection").textContent="Conectando...";
   try{
     var pkg=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm");
     client=pkg.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
-    $("connection").textContent="Conectado";
-    var key=sessionStorage.getItem("ponto-claro-chave");
-    if(key){try{await authorizeKey(key)}catch(e){sessionStorage.removeItem("ponto-claro-chave");$("login").hidden=false;}}
-    else $("login").hidden=false;
+    showDashboard();
+    await reload();
+    $("connection").textContent="Sincronizado";
+    if(polling)clearInterval(polling);
+    polling=setInterval(function(){reload().catch(function(){})},20000);
+    if(sub)client.removeChannel(sub);
+    sub=client.channel("ponto-claro-registro")
+      .on("postgres_changes",{event:"*",schema:"public",table:"pausas"},function(){reload().catch(function(){})})
+      .subscribe();
   }catch(err){
-    $("login").hidden=false;
-    $("loginError").textContent="Erro de conexão: "+(err.message||err);$("loginError").hidden=false;
+    showDashboard();
+    $("connection").textContent="Sem conexão";
+    message("Não foi possível conectar ao banco: "+(err.message||err));
+    ["leave","return","savePrediction"].forEach(function(id){$(id).disabled=true;});
   }
 }
 setInterval(render,1000);window.addEventListener("focus",function(){if(live&&client&&!$("dashboard").hidden)reload().catch(function(){})});startup();
