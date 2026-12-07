@@ -1,6 +1,7 @@
 -- PONTO CLARO — Banco de dados e permissões
 -- Execute no SQL Editor de um projeto Supabase que você controla.
--- IMPORTANTE: substitua os e-mails de exemplo no final, antes de executar.
+-- IMPORTANTE: substitua o e-mail de exemplo do funcionário no final, antes de executar.
+-- Os horários são públicos; apenas o funcionário autenticado pode editar.
 -- Contas são criadas separadamente em Authentication > Users.
 
 create extension if not exists pgcrypto;
@@ -31,7 +32,7 @@ create index if not exists pausas_saida_idx on public.pausas (saida_em desc);
 revoke all on public.acessos from anon, authenticated;
 revoke all on public.pausas from anon, authenticated;
 grant select on public.acessos to authenticated;
-grant select on public.pausas to authenticated;
+grant select on public.pausas to anon, authenticated;
 
 alter table public.acessos enable row level security;
 alter table public.pausas enable row level security;
@@ -54,9 +55,10 @@ revoke all on function public.meu_perfil() from public, anon;
 grant execute on function public.meu_perfil() to authenticated;
 
 drop policy if exists "Equipe autorizada acompanha" on public.pausas;
-create policy "Equipe autorizada acompanha" on public.pausas
-for select to authenticated
-using (public.meu_perfil() in ('funcionario','visualizador'));
+drop policy if exists "Consulta publica de pausas" on public.pausas;
+create policy "Consulta publica de pausas" on public.pausas
+for select to anon, authenticated
+using (true);
 
 -- Os horários efetivos são definidos pelo servidor, não pela previsão.
 create or replace function public.registrar_saida(p_previsao_volta time)
@@ -162,8 +164,6 @@ end $$;
 -- ALTERE OS E-MAILS ANTES DE EXECUTAR.
 -- Use exatamente os e-mails das contas em Authentication > Users.
 insert into public.acessos(email, nome, perfil) values
-  ('seu-email@exemplo.com', 'Funcionário', 'funcionario'),
-  ('email-da-irma@exemplo.com', 'Irmã', 'visualizador'),
-  ('email-do-cunhado@exemplo.com', 'Cunhado', 'visualizador')
+  ('seu-email@exemplo.com', 'Funcionário', 'funcionario')
 on conflict (email) do update
   set nome = excluded.nome, perfil = excluded.perfil;
