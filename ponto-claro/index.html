@@ -56,7 +56,7 @@ if(loading||!config.supabaseUrl||!config.supabaseAnonKey)return;
 loading=true;
 try{
 var url=config.supabaseUrl.replace(/\/$/,"")+"/rest/v1/pausas?select=dia,saida_em,previsao_volta,retorno_em&order=saida_em.desc&limit=500";
-var res=await fetch(url,{headers:{"apikey":config.supabaseAnonKey,"Authorization":"Bearer "+config.supabaseAnonKey},cache:"no-store"});
+var res=await fetch(url,{headers:{"apikey":config.supabaseAnonKey},cache:"no-store"});
 if(!res.ok)throw Error("Não foi possível carregar os registros ("+res.status+").");
 items=await res.json();render();$("updated").textContent="Atualizado às "+time(new Date().toISOString());$("updated").classList.remove("error");
 }catch(e){$("updated").textContent="Sem sincronização: "+e.message;$("updated").classList.add("error");$("info").textContent="Verifique a conexão do banco de dados."; }
