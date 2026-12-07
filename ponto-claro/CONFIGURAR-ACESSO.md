@@ -1,18 +1,21 @@
-# Acesso da irmã — Ponto Claro
+# Ponto Claro — Dois links simples
 
-O site já possui dois perfis:
+**Para a irmã e o cunhado (sem senha, somente leitura):**
+https://nishidinha.github.io/ponto-claro/
 
-- **funcionario** — registra saída, retorno e altera a previsão.
-- **visualizador** — acompanha a presença, a previsão, o histórico e a compensação. Não registra nem edita horários.
+**Para registrar saídas e retornos (funcionário):**
+https://nishidinha.github.io/ponto-claro/registrar.html
 
-## O que falta para ativar de verdade
+O código da interface e as permissões do banco já estão preparados no GitHub, mas o backend ainda **não foi criado**. Sem banco de dados sincronizado, o endereço público mostra claramente "Aguardando conexão"; o endereço de registro permanece em modo demonstração local.
 
-1. Conectar ou criar um projeto Supabase, que guarda os horários para todos os aparelhos.
-2. Em **Authentication > Users**, criar uma conta para o funcionário e outra para a irmã (e opcionalmente para o cunhado); use senhas privadas, nunca coloque senhas neste repositório.
-3. Editar `supabase.sql` trocando os e-mails de exemplo pelos e-mails dessas contas. Executar o arquivo no **SQL Editor**.
-4. Em **Project Settings > API / Connect**, copiar a URL do projeto e a chave **publishable/anon** para `config.js` no GitHub. **Não colocar a chave secret/service_role**.
-5. Compartilhar https://nishidinha.github.io/ponto-claro/ com a irmã. Ela entra usando o próprio e-mail e senha do Supabase e só vê o painel.
+## Para ativar a sincronização
 
-**Observação:** o GitHub Pages não sincroniza dados sozinho. Até o Supabase estar configurado, os registros ficam somente no navegador e a irmã não terá acesso remoto. O arquivo `supabase.sql` apenas prepara a configuração; enviar este arquivo ao GitHub não cria um banco de dados nem contas automaticamente.
+1. Crie um projeto Supabase em sua organização, após conferir os custos do plano.
+2. Em Authentication > Users, crie uma conta **somente para o funcionário**. Nunca publique a senha.
+3. No SQL Editor do projeto execute `supabase.sql`, substituindo o e-mail de exemplo pelo e-mail do funcionário.
+4. Em `config.js` informe a URL do projeto e a chave **publishable** (ou anon legada) obtida no Supabase. Nunca use a service_role ou secret key no navegador.
+5. O público abre o link principal sem conta e vê os registros; somente o funcionário autenticado pode criar/alterar registros em `registrar.html`.
 
-Segurança: leitura dos registros limitada a usuários autenticados e autorizados; alterações são feitas só pelo funcionário via funções no Supabase. Não abra o cadastro público sem avaliar as permissões.
+**Privacidade:** esse modo expõe os horários de saída e retorno de todos os dias a qualquer pessoa que consiga consultar a API pública. Se desejar restringir somente a sua irmã e cunhado, use login ou outro método de acesso. O link público pode ser repassado.
+
+**Nota:** previsão de volta é informativa. Apenas horários reais da saída e retorno contam para o cálculo das horas a compensar. Sem conexão do banco os aparelhos não compartilham o estado.
