@@ -1,18 +1,17 @@
-# Ponto Claro — sistema conectado
-O banco está criado no projeto Supabase `lrhfxugaxheypxaoaupz`, região São Paulo, plano Free.
+# Ponto Claro — SEM CHAVE OU LOGIN
+
+Banco Supabase: `lrhfxugaxheypxaoaupz` (Free, sa-east-1).
 
 ## Links
-- **Acompanhamento público (irmã e cunhado):** https://nishidinha.github.io/ponto-claro/
-- **Registro privado (funcionário):** https://nishidinha.github.io/ponto-claro/registrar.html
+- **Para sua irmã e cunhado (apenas leitura):** https://nishidinha.github.io/ponto-claro/
+- **Para registrar saídas/retornos:** https://nishidinha.github.io/ponto-claro/registrar.html
 
-## Como funciona
-O primeiro link não tem login: mostra situação, previsão de retorno e compensação, buscando os registros da tabela `public.pausas` a cada 20 segundos. O segundo link exige a chave privada de registro (NÃO armazenada no GitHub), validada por `verificar_chave`. A chave está armazenada apenas como SHA-256 na tabela interna `private.office_admin_secret`. A chave de API em `config.js` é apenas a publicável do Supabase.
+Ambos os links abrem sem login ou senha. No segundo é possível registrar saída, modificar previsão e registrar retorno. A previsão não altera o cálculo. O tempo real fora do escritório (além de 1h por dia) é acrescido ao horário padrão das 17:00.
 
-Os três comandos de registro são as funções `registrar_saida`, `registrar_retorno` e `atualizar_previsao`, que exigem a chave privada. As operações usam horários do servidor. A previsão não muda o cálculo.
+Os horários efetivos vêm do servidor Supabase e são compartilhados entre navegadores. A leitura pública da tabela `pausas` é permitida por RLS. Modificações diretas à tabela estão bloqueadas; as três funções RPC públicas alteram apenas as operações disponíveis no painel. O registro conta com histórico de cada movimentação.
 
-**Privacidade:** as movimentações registradas ficam públicas para consulta pela API e pelo painel. Não use dados pessoais/sensíveis adicionais. Mantenha a chave privada em segredo; se ela for exposta, troque-a no banco e não a inclua em arquivos versionados.
+**AVISO DE SEGURANÇA:** sem chave nem autenticação, QUALQUER PESSOA que conhecer o endereço de registro (ou as chamadas públicas do backend) também pode registrar horários. Não use como controle formal de ponto ou informação confidencial. Se quiser impedir que terceiros alterem os registros, será necessário implementar alguma autenticação.
 
-## Situação
-- Supabase online, tabelas e funções aplicadas.
-- RLS habilitada; `anon` pode consultar, mas não inserir/alterar diretamente.
-- A publicação via GitHub Pages depende de Pages estar habilitado para o branch `main` na raiz `/ (root)` do repositório `nishidinha.github.io`; essa configuração não foi confirmada pela integração.
+As funções antigas com senha/chave foram removidas, assim como a tabela que guardava seu hash. A chave pública de acesso ao Supabase continua em `config.js` e não é segredo.
+
+GitHub Pages: a configuração do Pages não foi verificada por esta integração. Se o endereço não abrir, ative **Settings > Pages > Deploy from a branch > main > / (root)** no repositório `Nishidinha/nishidinha.github.io`.
