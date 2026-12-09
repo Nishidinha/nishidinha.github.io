@@ -53,7 +53,7 @@ main{max-width:1100px;padding:42px 24px 85px;margin:auto}.eyebrow{font-size:11px
 "use strict";
 var CFG=window.PONTO_CLARO_CONFIG||{}, live=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
 var $=function(id){return document.getElementById(id)}, DB_KEY="ponto-claro-pausas-v1";
-var client=null, role="funcionario", records=[], currentUser=null, busy=false, polling=null, sub=null;
+var role="funcionario", records=[], busy=false, polling=null;
 var tz="America/Sao_Paulo";
 function parts(d){var p=new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d||new Date());var x={};p.forEach(function(z){x[z.type]=z.value});return x}
 function day(d){var p=parts(d);return p.year+"-"+p.month+"-"+p.day}
@@ -79,42 +79,95 @@ var list=$("events");list.replaceChildren();if(!entries.length){list.textContent
 function addEvent(title,detail,at){var div=document.createElement("div");div.className="event";var c=document.createElement("div");c.append(el("strong",title),el("small",detail));div.append(c,el("time",clock(new Date(at))));list.append(div)}
 }
 function resetBusy(v){busy=v;["leave","return","savePrediction"].forEach(function(id){$(id).disabled=v})}
-async function reload(){if(!live)return;var r=await client.from("pausas").select("id,dia,saida_em,previsao_volta,retorno_em").order("saida_em",{ascending:false}).limit(500);if(r.error)throw r.error;records=r.data||[];render()}
-async function action(type,value){if(busy)return;message("");resetBusy(true);try{if(live){var methods={leave:"registrar_saida",return:"registrar_retorno",predict:"atualizar_previsao"};var p=type==="return"?{}:{p_previsao_volta:value};var r=await client.rpc(methods[type],p);if(r.error)throw r.error;await reload()}else{var op=getOpen();if(type==="leave"){if(op)throw Error("Já existe uma saída em andamento.");var now=new Date();records.unshift({id:String(Date.now())+"-"+Math.random(),dia:day(now),saida_em:now.toISOString(),previsao_volta:value,retorno_em:null})}else if(type==="return"){if(!op)throw Error("Não há uma saída em andamento.");op.retorno_em=new Date().toISOString()}else{if(!op)throw Error("Não há uma saída em andamento.");op.previsao_volta=value}save();render()}}catch(e){message(e.message||"Não foi possível registrar.")}finally{resetBusy(false)}}
+
+const API=CFG.supabaseUrl ? CFG.supabaseUrl.replace(/\/$/,"")+"/rest/v1" : "";
+const HEADERS={"apikey":CFG.supabaseAnonKey||"","Accept":"application/json"};
+async function request(path,method,data){
+  var options={method:method||"GET",headers:Object.assign({},HEADERS),cache:"no-store"};
+  if(data!==undefined){
+    options.headers["Content-Type"]="application/json";
+    options.body=JSON.stringify(data);
+  }
+  var res;
+  try {res=await fetch(API+path,options);}
+  catch(e){throw new Error("Sem acesso ao banco. Verifique a internet e tente novamente.");}
+  var body=await res.text();
+  var json;
+  try{json=body ? JSON.parse(body) : null;}catch(e){json=null;}
+  if(!res.ok){
+    throw new Error((json&&json.message)||("Servidor retornou erro "+res.status));
+  }
+  return json;
+}
+async function reload(){
+  if(!live)return;
+  var data=await request("/pausas?select=id,dia,saida_em,previsao_volta,retorno_em&order=saida_em.desc&limit=500","GET");
+  if(!Array.isArray(data))throw new Error("Formato de registros inesperado");
+  records=data;
+  render();
+  $("connection").textContent="Sincronizado";
+  if(!busy)resetBusy(false);
+  message("");
+}
+async function action(type,value){
+  if(busy)return;
+  message("");
+  resetBusy(true);
+  try{
+    if(live){
+      var methods={leave:"registrar_saida",return:"registrar_retorno",predict:"atualizar_previsao"};
+      var p=type==="return"?{}:{p_previsao_volta:value};
+      await request("/rpc/"+methods[type],"POST",p);
+      await reload();
+    }else{
+      var op=getOpen();
+      if(type==="leave"){
+        if(op)throw Error("Já existe uma saída em andamento.");
+        var now=new Date();
+        records.unshift({id:String(Date.now())+"-"+Math.random(),dia:day(now),saida_em:now.toISOString(),previsao_volta:value,retorno_em:null});
+      }else if(type==="return"){
+        if(!op)throw Error("Não há uma saída em andamento.");
+        op.retorno_em=new Date().toISOString();
+      }else{
+        if(!op)throw Error("Não há uma saída em andamento.");
+        op.previsao_volta=value;
+      }
+      save();render();
+    }
+  }catch(e){
+    message(e.message||"Não foi possível registrar.");
+    if(live)await reload().catch(function(){});
+  }finally{
+    resetBusy(false);
+  }
+}
 $("prediction").value=clock(new Date(Date.now()+3600000));
 $("leave").onclick=function(){var v=$("prediction").value;if(!/^\d{2}:\d{2}$/.test(v)){message("Informe a previsão de retorno.");return}action("leave",v)};
 $("return").onclick=function(){action("return")};
 $("savePrediction").onclick=function(){var v=$("newPrediction").value;if(!/^\d{2}:\d{2}$/.test(v)){message("Informe a nova previsão.");return}action("predict",v)};
 
 
+
 async function startup(){
   try{sessionStorage.removeItem("ponto-claro-chave");}catch(e){}
-  if(!live){
-    records=safeRecords();
-    showDashboard();
-    return;
-  }
+  if(!live){records=safeRecords();showDashboard();return}
   $("connection").textContent="Conectando...";
-  try{
-    var pkg=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm");
-    client=pkg.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
-    showDashboard();
-    await reload();
-    $("connection").textContent="Sincronizado";
-    if(polling)clearInterval(polling);
-    polling=setInterval(function(){reload().catch(function(){})},20000);
-    if(sub)client.removeChannel(sub);
-    sub=client.channel("ponto-claro-registro")
-      .on("postgres_changes",{event:"*",schema:"public",table:"pausas"},function(){reload().catch(function(){})})
-      .subscribe();
-  }catch(err){
-    showDashboard();
+  showDashboard();
+  resetBusy(true);
+  await reload().catch(function(err){
     $("connection").textContent="Sem conexão";
     message("Não foi possível conectar ao banco: "+(err.message||err));
-    ["leave","return","savePrediction"].forEach(function(id){$(id).disabled=true;});
-  }
+  });
+  polling=setInterval(function(){
+    if(busy)return;
+    reload().catch(function(err){
+      $("connection").textContent="Sem conexão";
+      message("Conexão interrompida: "+(err.message||err));
+      resetBusy(true);
+    });
+  },20000);
 }
-setInterval(render,1000);window.addEventListener("focus",function(){if(live&&client&&!$("dashboard").hidden)reload().catch(function(){})});startup();
+setInterval(render,1000);window.addEventListener("focus",function(){if(live&&!$("dashboard").hidden)reload().catch(function(){$("connection").textContent="Sem conexão";resetBusy(true)})});startup();
 })();
 </script>
 </body>
