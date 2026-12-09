@@ -53,7 +53,7 @@ main{max-width:1100px;padding:42px 24px 85px;margin:auto}.eyebrow{font-size:11px
 "use strict";
 var CFG=window.PONTO_CLARO_CONFIG||{}, live=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
 var $=function(id){return document.getElementById(id)}, DB_KEY="ponto-claro-pausas-v1";
-var role="funcionario", records=[], busy=false, polling=null;
+var role="funcionario", records=[], busy=false, polling=null, connected=!live;
 var tz="America/Sao_Paulo";
 function parts(d){var p=new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d||new Date());var x={};p.forEach(function(z){x[z.type]=z.value});return x}
 function day(d){var p=parts(d);return p.year+"-"+p.month+"-"+p.day}
@@ -78,7 +78,7 @@ $("timeAway").textContent=fmt(s.away);$("compensation").textContent=fmt(s.extra)
 var list=$("events");list.replaceChildren();if(!entries.length){list.textContent="Nenhuma movimentação registrada hoje.";list.className="empty"}else{list.className="";entries.forEach(function(r){if(r.retorno_em)addEvent("Retorno ao escritório","Tempo fora: "+fmt(Date.parse(r.retorno_em)-Date.parse(r.saida_em)),r.retorno_em);addEvent("Saída do escritório","Previsão: "+String(r.previsao_volta).slice(0,5),r.saida_em)})}
 function addEvent(title,detail,at){var div=document.createElement("div");div.className="event";var c=document.createElement("div");c.append(el("strong",title),el("small",detail));div.append(c,el("time",clock(new Date(at))));list.append(div)}
 }
-function resetBusy(v){busy=v;["leave","return","savePrediction"].forEach(function(id){$(id).disabled=v})}
+function resetBusy(v){busy=v;["leave","return","savePrediction"].forEach(function(id){$(id).disabled=v||!connected})}
 
 const API=CFG.supabaseUrl ? CFG.supabaseUrl.replace(/\/$/,"")+"/rest/v1" : "";
 const HEADERS={"apikey":CFG.supabaseAnonKey||"","Accept":"application/json"};
@@ -104,6 +104,7 @@ async function reload(){
   var data=await request("/pausas?select=id,dia,saida_em,previsao_volta,retorno_em&order=saida_em.desc&limit=500","GET");
   if(!Array.isArray(data))throw new Error("Formato de registros inesperado");
   records=data;
+  connected=true;
   render();
   $("connection").textContent="Sincronizado";
   if(!busy)resetBusy(false);
@@ -153,21 +154,25 @@ async function startup(){
   if(!live){records=safeRecords();showDashboard();return}
   $("connection").textContent="Conectando...";
   showDashboard();
-  resetBusy(true);
+  connected=false;
+  resetBusy(false);
   await reload().catch(function(err){
     $("connection").textContent="Sem conexão";
+    connected=false;
+    resetBusy(false);
     message("Não foi possível conectar ao banco: "+(err.message||err));
   });
   polling=setInterval(function(){
     if(busy)return;
     reload().catch(function(err){
       $("connection").textContent="Sem conexão";
+      connected=false;
       message("Conexão interrompida: "+(err.message||err));
-      resetBusy(true);
+      resetBusy(false);
     });
   },20000);
 }
-setInterval(render,1000);window.addEventListener("focus",function(){if(live&&!$("dashboard").hidden)reload().catch(function(){$("connection").textContent="Sem conexão";resetBusy(true)})});startup();
+setInterval(render,1000);window.addEventListener("focus",function(){if(live&&!$("dashboard").hidden)reload().catch(function(){$("connection").textContent="Sem conexão";connected=false;resetBusy(false)})});startup();
 })();
 </script>
 </body>
