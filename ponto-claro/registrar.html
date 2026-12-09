@@ -38,7 +38,7 @@ main{max-width:1100px;padding:42px 24px 85px;margin:auto}.eyebrow{font-size:11px
 <section class="card" id="actions">
 <p class="eyebrow">Registrar movimentação</p><h2 id="actionTitle">Vai sair do escritório?</h2>
 <div id="departure"><label class="label2" for="prediction">Que horas você acha que volta?</label><div class="actionline"><input class="timebox" id="prediction" type="time" required><button class="btn" id="leave" type="button">Registrar minha saída</button></div><p class="hint">A previsão é só informativa e nunca altera o cálculo da saída.</p></div>
-<div id="returnPanel" hidden><div class="minigrid"><div class="mini"><small>Saiu às</small><strong id="leftAt">--:--</strong></div><div class="mini"><small>Previsão de volta</small><strong id="predictedAt">--:--</strong></div></div><button class="btn full" style="margin-top:16px" id="return" type="button">Voltei ao escritório</button><div class="forecast"><input class="timebox" type="time" id="newPrediction" aria-label="Atualizar previsão"><button class="btn btn-secondary" id="savePrediction">Atualizar previsão</button></div><p class="hint">Somente o botão de retorno registra a hora real da chegada.</p></div>
+<div id="returnPanel" hidden><div class="minigrid"><div class="mini"><small>Saiu às</small><strong id="leftAt">--:--</strong></div><div class="mini"><small>Previsão de volta</small><strong id="predictedAt">--:--</strong></div></div><div style="margin-top:16px"><label class="label2" for="actualReturn">Que dia e hora você chegou?</label><div class="actionline"><input class="timebox" id="actualReturn" type="datetime-local" step="60" required aria-label="Data e horário real de chegada"><button class="btn btn-secondary" id="useNow" type="button">Agora</button></div><p class="hint">Esqueceu de registrar? Selecione o horário em que realmente voltou. Não pode ser antes da saída nem no futuro.</p></div><button class="btn full" style="margin-top:16px" id="return" type="button">Confirmar meu retorno</button><div class="forecast"><input class="timebox" type="time" id="newPrediction" aria-label="Atualizar previsão"><button class="btn btn-secondary" id="savePrediction">Atualizar previsão</button></div><p class="hint">O horário selecionado será salvo como sua chegada real. A previsão continua sendo apenas informativa.</p></div>
 <div id="viewerText" hidden><p class="muted">Você tem acesso de visualização. Somente o funcionário registra saídas e retornos.</p></div>
 <p id="actionError" class="error" hidden></p>
 </section>
@@ -53,11 +53,13 @@ main{max-width:1100px;padding:42px 24px 85px;margin:auto}.eyebrow{font-size:11px
 "use strict";
 var CFG=window.PONTO_CLARO_CONFIG||{}, live=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
 var $=function(id){return document.getElementById(id)}, DB_KEY="ponto-claro-pausas-v1";
-var role="funcionario", records=[], busy=false, polling=null, connected=!live;
+var role="funcionario", records=[], busy=false, polling=null, connected=!live, returnFor=null;
 var tz="America/Sao_Paulo";
 function parts(d){var p=new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d||new Date());var x={};p.forEach(function(z){x[z.type]=z.value});return x}
 function day(d){var p=parts(d);return p.year+"-"+p.month+"-"+p.day}
 function clock(d){var p=parts(d);return p.hour+":"+p.minute}
+function localDateTime(d){var p=parts(d);return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute}
+function parseArrival(s){if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s))throw new Error("Selecione a data e o horário da chegada.");var d=new Date(s+":00-03:00");if(!Number.isFinite(d.getTime()))throw new Error("Data de chegada inválida.");if(localDateTime(d)!==s)throw new Error("Confira a data e o horário da chegada.");return d}
 function fmt(ms){var n=Math.max(0,Math.floor(ms/60000));return Math.floor(n/60)+"h"+String(n%60).padStart(2,"0")}
 function endFmt(m){var n=1020+m;return String(Math.floor(n/60)%24).padStart(2,"0")+":"+String(n%60).padStart(2,"0")+(n>=1440?" (+1 dia)":"")}
 function el(s,t){var d=document.createElement(s);d.textContent=t;return d}
@@ -89,12 +91,12 @@ $("dateHeader").textContent=new Intl.DateTimeFormat("pt-BR",{timeZone:tz,weekday
 $("statusCard").classList.toggle("out",!!op);$("statusTitle").textContent=op?"Fora do escritório":"No escritório";$("statusNote").textContent=op?"Saída registrada. Aguardando retorno.":"Nenhuma saída em andamento.";
 $("statusElapsed").textContent=op?"Fora há "+fmt(Date.now()-Date.parse(op.saida_em)):"Disponível no escritório";
 $("departure").hidden=!!op||role!=="funcionario";$("returnPanel").hidden=!op||role!=="funcionario";$("viewerText").hidden=role==="funcionario";$("actionTitle").textContent=role!=="funcionario"?"Acompanhamento":op?"Já voltou ao escritório?":"Vai sair do escritório?";
-if(op){$("leftAt").textContent=clock(new Date(op.saida_em));$("predictedAt").textContent=String(op.previsao_volta||"--:--").slice(0,5);if(document.activeElement!==$("newPrediction"))$("newPrediction").value=String(op.previsao_volta||"").slice(0,5)}
+if(op){$("leftAt").textContent=clock(new Date(op.saida_em));$("predictedAt").textContent=String(op.previsao_volta||"--:--").slice(0,5);if(document.activeElement!==$("newPrediction"))$("newPrediction").value=String(op.previsao_volta||"").slice(0,5);var arrival=$("actualReturn");arrival.min=localDateTime(new Date(op.saida_em));arrival.max=localDateTime(new Date());if(returnFor!==op.id){arrival.value=localDateTime(new Date());returnFor=op.id}}else{returnFor=null}
 $("timeAway").textContent=fmt(s.away);$("compensation").textContent=fmt(s.extra);$("endTime").textContent=endFmt(s.extraMin);$("progressBar").style.width=Math.min(100,100*s.away/3600000)+"%";$("endCaption").textContent=op?"Provisório: se voltasse agora.":s.extraMin?"Calculado pelo retorno registrado.":"Sem compensação adicional.";
 var list=$("events");list.replaceChildren();if(!entries.length){list.textContent="Nenhuma movimentação registrada hoje.";list.className="empty"}else{list.className="";entries.forEach(function(r){if(r.retorno_em)addEvent("Retorno ao escritório","Tempo fora: "+fmt(Date.parse(r.retorno_em)-Date.parse(r.saida_em)),r.retorno_em);addEvent("Saída do escritório","Previsão: "+String(r.previsao_volta).slice(0,5),r.saida_em)})}
 function addEvent(title,detail,at){var div=document.createElement("div");div.className="event";var c=document.createElement("div");c.append(el("strong",title),el("small",detail));div.append(c,el("time",clock(new Date(at))));list.append(div)}
 }
-function resetBusy(v){busy=v;["leave","return","savePrediction"].forEach(function(id){$(id).disabled=v||!connected})}
+function resetBusy(v){busy=v;["leave","return","savePrediction","useNow"].forEach(function(id){$(id).disabled=v||!connected})}
 
 const API=CFG.supabaseUrl ? CFG.supabaseUrl.replace(/\/$/,"")+"/rest/v1" : "";
 const HEADERS={"apikey":CFG.supabaseAnonKey||"","Accept":"application/json"};
@@ -133,7 +135,7 @@ async function action(type,value){
   try{
     if(live){
       var methods={leave:"registrar_saida",return:"registrar_retorno",predict:"atualizar_previsao"};
-      var p=type==="return"?{}:{p_previsao_volta:value};
+      var p=type==="return"?{p_retorno_em:value}:{p_previsao_volta:value};
       await request("/rpc/"+methods[type],"POST",p);
       await reload();
     }else{
@@ -144,7 +146,7 @@ async function action(type,value){
         records.unshift({id:String(Date.now())+"-"+Math.random(),dia:day(now),saida_em:now.toISOString(),previsao_volta:value,retorno_em:null});
       }else if(type==="return"){
         if(!op)throw Error("Não há uma saída em andamento.");
-        op.retorno_em=new Date().toISOString();
+        op.retorno_em=value;
       }else{
         if(!op)throw Error("Não há uma saída em andamento.");
         op.previsao_volta=value;
@@ -152,15 +154,16 @@ async function action(type,value){
       save();render();
     }
   }catch(e){
-    message(e.message||"Não foi possível registrar.");
     if(live)await reload().catch(function(){});
+    message(e.message||"Não foi possível registrar.");
   }finally{
     resetBusy(false);
   }
 }
 $("prediction").value=clock(new Date(Date.now()+3600000));
 $("leave").onclick=function(){var v=$("prediction").value;if(!/^\d{2}:\d{2}$/.test(v)){message("Informe a previsão de retorno.");return}action("leave",v)};
-$("return").onclick=function(){action("return")};
+$("useNow").onclick=function(){$("actualReturn").value=localDateTime(new Date());message("")};
+$("return").onclick=function(){var op=getOpen();if(!op){message("Não há saída em andamento.");return}var d;try{d=parseArrival($("actualReturn").value)}catch(e){message(e.message);return}if(d.getTime()<Date.parse(op.saida_em)){message("O retorno não pode ser anterior à saída registrada.");return}if(d.getTime()>Date.now()){message("O horário de retorno não pode estar no futuro.");return}action("return",d.toISOString())};
 $("savePrediction").onclick=function(){var v=$("newPrediction").value;if(!/^\d{2}:\d{2}$/.test(v)){message("Informe a nova previsão.");return}action("predict",v)};
 
 
