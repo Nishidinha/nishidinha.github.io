@@ -20,7 +20,7 @@ main{max-width:1100px;padding:42px 24px 85px;margin:auto}.eyebrow{font-size:11px
 .hint{font-size:12px;color:#79899a;margin:12px 0 0}.muted{color:#8290a2}.minigrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.mini{background:#f4f8fb;border-radius:12px;padding:14px}.mini small{display:block;color:#718399;font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:750}.mini strong{display:block;margin-top:5px;font-size:21px}.forecast{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.forecast input{min-width:125px;flex:1}.forecast button{padding:12px}
 .sched{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #edf1f5;font-size:14px}.sched span{color:#738197}.sched strong{color:#233248}.separator{height:1px;background:#e7edf2;margin:12px 0}.huge{font-size:40px;letter-spacing:-.055em;color:#099a82;font-weight:850;line-height:1.2}.caption{font-size:12px;color:#6e7c90;margin-top:8px}
 .progress{height:9px;background:#e8f0f2;border-radius:20px;overflow:hidden;margin:14px 0}.progress span{display:block;background:#16b79d;width:0;height:100%;border-radius:20px}
-.event{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eff2f5;gap:12px;font-size:14px}.event:last-child{border-bottom:0}.event strong{font-size:14px}.event small{display:block;font-size:12px;color:#8492a4;margin-top:4px}.event time{color:#25374b;font-weight:800}
+.event{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eff2f5;gap:12px;font-size:14px}.event:last-child{border-bottom:0}.event strong{font-size:14px}.event small{display:block;font-size:12px;color:#8492a4;margin-top:4px}.event time{color:#25374b;font-weight:800}.edit-btn{border:1px solid #b8ddd5;background:#eaf7f3;color:#087a66;border-radius:9px;padding:9px 11px;font-size:12px;font-weight:750;flex-shrink:0}.edit-box{background:#f2f9f7;border:1px solid #bfdfd7;border-radius:12px;padding:18px;margin:16px 0}.edit-box .actionline{margin-top:10px}.edit-box .hint{margin:10px 0}.edit-box .error{margin:8px 0 0}.edit-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.edit-actions button{flex:1}.edit-confirm{font-size:13px;color:#12816d;margin:12px 0}
 .notice{padding:14px 17px;background:#fff8e8;border:1px solid #f0daa4;border-radius:12px;color:#745c22;font-size:13px;margin:0 0 22px}.notice a{color:inherit}.empty{padding:18px 0;color:#92a0ad;font-size:14px}
 #login{max-width:420px;margin:12vh auto;background:white;padding:34px;border-radius:18px;border:1px solid #e0e6eb;box-shadow:0 18px 45px #19384b16}#login label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}#login input{display:block;width:100%;padding:13px;border:1px solid #d7e0e8;border-radius:9px}#login button{margin-top:22px}.error{color:#bd3b34;font-size:13px}.foot{margin-top:22px;text-align:center;color:#a2adba;font-size:12px}
 @media(max-width:760px){header .bar{padding:16px}main{padding:28px 16px 55px}.grid{grid-template-columns:1fr}.card{padding:20px}.status{padding:24px}.status h2{font-size:30px}.actionline{flex-direction:column}.timebox,.actionline .btn{width:100%}.headright .date{display:none}}
@@ -42,7 +42,7 @@ main{max-width:1100px;padding:42px 24px 85px;margin:auto}.eyebrow{font-size:11px
 <div id="viewerText" hidden><p class="muted">Você tem acesso de visualização. Somente o funcionário registra saídas e retornos.</p></div>
 <p id="actionError" class="error" hidden></p>
 </section>
-<section class="card"><p class="eyebrow">Movimentações de hoje</p><h2>Histórico do dia</h2><div id="events" class="empty">Nenhum registro hoje.</div></section>
+<section class="card"><p class="eyebrow">Movimentações de hoje</p><h2>Histórico do dia</h2><p class="hint">Já marcou que voltou? Toque em <strong>Editar retorno</strong> no registro de hoje para corrigir a hora.</p><div id="editReturnPanel" class="edit-box" hidden><label class="label2" for="editReturnTime">Corrigir horário de chegada</label><p id="editReturnLabel" class="muted"></p><input class="timebox" id="editReturnTime" type="datetime-local" step="60" required style="width:100%"><p class="hint">Altere para a hora em que realmente chegou. Não pode ser antes da saída, depois da próxima saída ou no futuro.</p><p id="editReturnError" class="error" hidden></p><div class="edit-actions"><button type="button" class="btn" id="confirmEditReturn">Salvar correção</button><button type="button" class="btn btn-secondary" id="cancelEditReturn">Cancelar</button></div></div><p id="editConfirmation" class="edit-confirm" role="status" hidden></p><div id="events" class="empty">Nenhum registro hoje.</div></section>
 </div>
 <div class="stack">
 <section class="card"><p class="eyebrow">Seu expediente</p><h2>Resumo de hoje</h2><div class="sched"><span>Entrada padrão</span><strong>08:00</strong></div><div class="sched"><span>Intervalo permitido</span><strong>1h00</strong></div><div class="sched"><span>Saída padrão</span><strong>17:00</strong></div><div class="separator"></div><div class="caption">HORÁRIO CALCULADO DE SAÍDA</div><div class="huge" id="endTime">17:00</div><div class="caption" id="endCaption">Sem compensação adicional.</div><div class="separator"></div><div class="sched"><span>Tempo fora hoje</span><strong id="timeAway">0h00</strong></div><div class="progress"><span id="progressBar"></span></div><div class="sched"><span>Tempo a compensar</span><strong id="compensation">0h00</strong></div><p class="hint">O excedente de 1 hora de intervalo é somado às 17h. Não antecipa a saída se o intervalo for menor.</p></section>
@@ -53,7 +53,7 @@ main{max-width:1100px;padding:42px 24px 85px;margin:auto}.eyebrow{font-size:11px
 "use strict";
 var CFG=window.PONTO_CLARO_CONFIG||{}, live=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
 var $=function(id){return document.getElementById(id)}, DB_KEY="ponto-claro-pausas-v1";
-var role="funcionario", records=[], busy=false, polling=null, connected=!live, returnFor=null, arrivalEdited=false;
+var role="funcionario", records=[], busy=false, polling=null, connected=!live, returnFor=null, arrivalEdited=false, editingId=null, editingBusy=false;
 var tz="America/Sao_Paulo";
 function parts(d){var p=new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d||new Date());var x={};p.forEach(function(z){x[z.type]=z.value});return x}
 function day(d){var p=parts(d);return p.year+"-"+p.month+"-"+p.day}
@@ -81,6 +81,7 @@ if(live&&!connected){
   $("actionTitle").textContent="Conectando ao escritório...";
   $("events").className="empty";
   $("events").textContent="Sem dados atualizados neste momento.";
+  $("editReturnPanel").hidden=true;
   $("endTime").textContent="--:--";
   $("timeAway").textContent="--";
   $("compensation").textContent="--";
@@ -93,10 +94,10 @@ $("statusElapsed").textContent=op?"Fora há "+fmt(Date.now()-Date.parse(op.saida
 $("departure").hidden=!!op||role!=="funcionario";$("returnPanel").hidden=!op||role!=="funcionario";$("viewerText").hidden=role==="funcionario";$("actionTitle").textContent=role!=="funcionario"?"Acompanhamento":op?"Já voltou ao escritório?":"Vai sair do escritório?";
 if(op){$("leftAt").textContent=clock(new Date(op.saida_em));$("predictedAt").textContent=String(op.previsao_volta||"--:--").slice(0,5);if(document.activeElement!==$("newPrediction"))$("newPrediction").value=String(op.previsao_volta||"").slice(0,5);var arrival=$("actualReturn");arrival.min=localDateTime(new Date(op.saida_em));arrival.max=localDateTime(new Date());if(returnFor!==op.id){returnFor=op.id;arrivalEdited=false}if(!arrivalEdited && document.activeElement!==arrival)arrival.value=localDateTime(new Date())}else{returnFor=null;arrivalEdited=false}
 $("timeAway").textContent=fmt(s.away);$("compensation").textContent=fmt(s.extra);$("endTime").textContent=endFmt(s.extraMin);$("progressBar").style.width=Math.min(100,100*s.away/3600000)+"%";$("endCaption").textContent=op?"Provisório: se voltasse agora.":s.extraMin?"Calculado pelo retorno registrado.":"Sem compensação adicional.";
-var list=$("events");list.replaceChildren();if(!entries.length){list.textContent="Nenhuma movimentação registrada hoje.";list.className="empty"}else{list.className="";entries.forEach(function(r){if(r.retorno_em)addEvent("Retorno ao escritório","Tempo fora: "+fmt(Date.parse(r.retorno_em)-Date.parse(r.saida_em)),r.retorno_em);addEvent("Saída do escritório","Previsão: "+String(r.previsao_volta).slice(0,5),r.saida_em)})}
-function addEvent(title,detail,at){var div=document.createElement("div");div.className="event";var c=document.createElement("div");c.append(el("strong",title),el("small",detail));div.append(c,el("time",clock(new Date(at))));list.append(div)}
+var list=$("events");list.replaceChildren();if(!entries.length){list.textContent="Nenhuma movimentação registrada hoje.";list.className="empty"}else{list.className="";entries.forEach(function(r){if(r.retorno_em)addEvent("Retorno ao escritório","Tempo fora: "+fmt(Date.parse(r.retorno_em)-Date.parse(r.saida_em)),r.retorno_em,r);addEvent("Saída do escritório","Previsão: "+String(r.previsao_volta).slice(0,5),r.saida_em)})}
+function addEvent(title,detail,at,rec){var div=document.createElement("div");div.className="event";var c=document.createElement("div");c.append(el("strong",title),el("small",detail));div.append(c,el("time",clock(new Date(at))));if(rec&&role==="funcionario"){var btn=el("button","Editar retorno");btn.type="button";btn.className="edit-btn";btn.disabled=busy||editingBusy||!connected;btn.onclick=function(){openEditReturn(rec.id)};div.append(btn)}list.append(div)}
 }
-function resetBusy(v){busy=v;["leave","return","savePrediction","useNow"].forEach(function(id){$(id).disabled=v||!connected})}
+function resetBusy(v){busy=v;["leave","return","savePrediction","useNow"].forEach(function(id){$(id).disabled=v||!connected});if($("confirmEditReturn"))$("confirmEditReturn").disabled=v||!connected||editingBusy}
 
 const API=CFG.supabaseUrl ? CFG.supabaseUrl.replace(/\/$/,"")+"/rest/v1" : "";
 const HEADERS={"apikey":CFG.supabaseAnonKey||"","Accept":"application/json"};
@@ -160,6 +161,68 @@ async function action(type,value){
     resetBusy(false);
   }
 }
+
+function openEditReturn(id){
+  if(editingBusy||busy||!connected)return;
+  var r=records.find(function(item){return item.id===id});
+  if(!r||!r.retorno_em||r.dia!==day())return;
+  editingId=id;
+  $("editReturnTime").value=localDateTime(new Date(r.retorno_em));
+  $("editReturnTime").min=localDateTime(new Date(r.saida_em));
+  var next=records.filter(function(v){return v.id!==r.id&&Date.parse(v.saida_em)>Date.parse(r.saida_em)}).sort(function(a,b){return a.saida_em.localeCompare(b.saida_em)})[0];
+  var maxMs=next?Math.min(Date.now(),Date.parse(next.saida_em)):Date.now();
+  $("editReturnTime").max=localDateTime(new Date(maxMs));
+  $("editReturnLabel").textContent="Saída: "+clock(new Date(r.saida_em))+" | Retorno registrado: "+clock(new Date(r.retorno_em));
+  $("editReturnError").hidden=true;
+  $("editConfirmation").hidden=true;
+  $("editReturnPanel").hidden=false;
+  $("editReturnPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function closeEditReturn(){
+  editingId=null;
+  $("editReturnPanel").hidden=true;
+  $("editReturnError").hidden=true;
+}
+$("cancelEditReturn").onclick=closeEditReturn;
+$("confirmEditReturn").onclick=async function(){
+  if(!editingId||editingBusy||busy||!connected)return;
+  var r=records.find(function(x){return x.id===editingId});
+  if(!r||!r.retorno_em){$("editReturnError").textContent="Movimentação não encontrada."; $("editReturnError").hidden=false;return;}
+  var d;
+  try{
+    d=parseArrival($("editReturnTime").value);
+    if(d.getTime()<Date.parse(r.saida_em))throw Error("A chegada não pode ser antes da saída.");
+    if(d.getTime()>Date.now())throw Error("A chegada não pode estar no futuro.");
+    if(day(d)!==r.dia)throw Error("A correção precisa ser no mesmo dia.");
+    var next=records.filter(function(v){return v.id!==r.id&&Date.parse(v.saida_em)>Date.parse(r.saida_em)}).sort(function(a,b){return a.saida_em.localeCompare(b.saida_em)})[0];
+    if(next&&d.getTime()>Date.parse(next.saida_em))throw Error("A chegada não pode ser após sua próxima saída.");
+  }catch(e){
+    $("editReturnError").textContent=e.message;$("editReturnError").hidden=false;return;
+  }
+  editingBusy=true;
+  $("editReturnError").hidden=true;
+  $("confirmEditReturn").disabled=true;
+  try{
+    if(live){
+      await request("/rpc/corrigir_retorno","POST",{p_id:editingId,p_retorno_em:d.toISOString()});
+      await reload();
+    }else{
+      r.retorno_em=d.toISOString();
+      save();
+      render();
+    }
+    closeEditReturn();
+    $("editConfirmation").textContent="Horário de chegada corrigido para "+clock(d)+". O tempo fora e a saída prevista foram recalculados.";
+    $("editConfirmation").hidden=false;
+  }catch(e){
+    $("editReturnError").textContent=e.message||"Não foi possível corrigir o horário.";
+    $("editReturnError").hidden=false;
+  }finally{
+    editingBusy=false;
+    $("confirmEditReturn").disabled=!connected;
+  }
+};
+
 $("prediction").value=clock(new Date(Date.now()+3600000));
 $("leave").onclick=function(){var v=$("prediction").value;if(!/^\d{2}:\d{2}$/.test(v)){message("Informe a previsão de retorno.");return}action("leave",v)};
 $("actualReturn").addEventListener("input",function(){arrivalEdited=true});
