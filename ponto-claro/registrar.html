@@ -68,7 +68,23 @@ function safeRecords(){try{var arr=JSON.parse(localStorage.getItem(DB_KEY)||"[]"
 function save(){localStorage.setItem(DB_KEY,JSON.stringify(records))}
 function message(t){$("actionError").textContent=t;$("actionError").hidden=!t}
 function showDashboard(){$("dashboard").hidden=false;$("demoWarning").hidden=live;$("subtitle").textContent=role==="visualizador"?"Acompanhamento em tempo real — somente leitura.":"Registre suas saídas e chegadas sem complicações.";render()}
-function render(){if($("dashboard").hidden)return;var op=getOpen(),s=stats(),entries=today().slice().sort(function(a,b){return b.saida_em.localeCompare(a.saida_em)});
+function render(){if($("dashboard").hidden)return;
+if(live&&!connected){
+  $("statusCard").classList.remove("out");
+  $("statusTitle").textContent="Status indisponível";
+  $("statusNote").textContent="Aguardando sincronização dos horários.";
+  $("statusElapsed").textContent="Sem conexão com os registros";
+  $("departure").hidden=true;
+  $("returnPanel").hidden=true;
+  $("actionTitle").textContent="Conectando ao escritório...";
+  $("events").className="empty";
+  $("events").textContent="Sem dados atualizados neste momento.";
+  $("endTime").textContent="--:--";
+  $("timeAway").textContent="--";
+  $("compensation").textContent="--";
+  return;
+}
+var op=getOpen(),s=stats(),entries=today().slice().sort(function(a,b){return b.saida_em.localeCompare(a.saida_em)});
 $("dateHeader").textContent=new Intl.DateTimeFormat("pt-BR",{timeZone:tz,weekday:"short",day:"2-digit",month:"short"}).format(new Date());
 $("statusCard").classList.toggle("out",!!op);$("statusTitle").textContent=op?"Fora do escritório":"No escritório";$("statusNote").textContent=op?"Saída registrada. Aguardando retorno.":"Nenhuma saída em andamento.";
 $("statusElapsed").textContent=op?"Fora há "+fmt(Date.now()-Date.parse(op.saida_em)):"Disponível no escritório";
